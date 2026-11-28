@@ -1,0 +1,8 @@
+{
+  "name": "continental-chess-union",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "single-page-application"
+  }
+}
