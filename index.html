@@ -319,6 +319,10 @@ footer .wrap>div{min-width:0}
 .trn-intro .sub{margin:0;max-width:690px}
 .trn-eyebrow{display:block;color:var(--mute);font:800 10px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
 .trn-monthly{padding:20px 22px;border:1px solid var(--line);border-top:3px solid var(--red);background:var(--bg2)}
+.trn-set-select{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.trn-set-select label{font:800 10px Montserrat,sans-serif;letter-spacing:.1em;color:var(--mute)}
+.trn-set-select select{min-width:220px;max-width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 12px Montserrat,sans-serif}
+@media(max-width:560px){.trn-set-select{align-items:stretch;flex-direction:column}.trn-set-select select{width:100%;min-width:0}}
 .trn-goal-copy{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
 .trn-goal-copy strong{display:block;font:800 clamp(24px,4vw,34px) Montserrat,sans-serif;font-variant-numeric:tabular-nums}
 .trn-goal-copy p{margin:0;color:var(--mute);font:600 13px Montserrat,sans-serif;text-align:right}
@@ -396,9 +400,16 @@ footer .wrap>div{min-width:0}
  <p class="sub">Build your tactical vision, calculate accurately and sharpen your chess — one position at a time.</p>
 </div>
 <div class="trn-monthly">
+ <div class="trn-set-select">
+  <label for="trn-month">PUZZLE MONTH</label>
+  <select id="trn-month">
+   <option value="month_01">Month 1 · December 2026</option>
+   <option value="month_02" disabled>Month 2 · January 2027 · Coming soon</option>
+  </select>
+ </div>
  <div class="trn-goal-copy">
-  <div><span class="trn-eyebrow">THE CCU MONTHLY CHALLENGE</span><strong id="trn-goal-count">0 / 1,000</strong></div>
-  <p id="trn-goal-caption">Solve 1,000 puzzles this month.</p>
+  <div><span class="trn-eyebrow" id="trn-goal-label">DECEMBER 2026 CHALLENGE</span><strong id="trn-goal-count">0 / 1,000</strong></div>
+  <p id="trn-goal-caption">Solve all 1,000 December puzzles.</p>
  </div>
  <div class="trn-progress" role="progressbar" aria-label="Monthly CCU puzzle goal" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="trn-goal-bar"><span id="trn-goal-fill"></span></div>
  <small>Progress is saved on this device. Only correctly solved CCU Practice puzzles count.</small>
@@ -410,7 +421,7 @@ footer .wrap>div{min-width:0}
   <div class="trn-card-foot"><span>Play the official daily challenge inside CCU.</span><a href="https://lichess.org/training/daily" target="_blank" rel="noopener">Open on Lichess ↗</a></div>
  </article>
  <article class="trn-card trn-lab">
-  <div class="trn-card-head"><div><span class="trn-eyebrow">CCU PUZZLE LAB</span><h3>Choose your challenge</h3><p>Practice in CCU with a new position from the open puzzle bank.</p></div><span class="trn-lab-mark">CCU</span></div>
+  <div class="trn-card-head"><div><span class="trn-eyebrow">CCU PUZZLE LAB</span><h3>Choose your challenge</h3><p>Solve positions from the selected monthly CCU puzzle collection.</p></div><span class="trn-lab-mark">CCU</span></div>
   <div class="trn-controls">
    <label><span>THEME</span><select id="trn-theme"><option value="">Mixed tactics</option><option value="fork">Forks</option><option value="pin">Pins</option><option value="mate">Checkmate</option><option value="endgame">Endgames</option><option value="sacrifice">Sacrifices</option><option value="defensiveMove">Defensive moves</option><option value="opening">Opening tactics</option></select></label>
    <label><span>DIFFICULTY</span><select id="trn-difficulty"><option value="easier">Easier</option><option value="normal" selected>Normal</option><option value="harder">Harder</option><option value="hardest">Hardest</option></select></label>
@@ -419,7 +430,7 @@ footer .wrap>div{min-width:0}
   <div class="trn-board-wrap"><div class="trn-board" id="trn-board" role="group" aria-label="Interactive chess puzzle board"><div class="trn-board-loading">Loading your first puzzle…</div></div></div>
   <div class="trn-status" id="trn-status" role="status" aria-live="polite">Finding a position for you…</div>
   <div class="trn-actions"><button class="btn" type="button" id="trn-hint">Hint</button><button class="btn" type="button" id="trn-solution">Show solution</button><button class="btn p" type="button" id="trn-next">Next puzzle</button></div>
-  <div class="trn-puzzle-foot"><span id="trn-puzzle-count">Solved this month: 0</span><a href="https://lichess.org/training" target="_blank" rel="noopener">More training on Lichess ↗</a></div>
+  <div class="trn-puzzle-foot"><span id="trn-puzzle-count">Solved in this set: 0 / 1,000</span><a href="https://lichess.org/training" target="_blank" rel="noopener">More training on Lichess ↗</a></div>
  </article>
 </div>
 <p class="trn-attribution">CCU Practice uses puzzles from the Lichess open puzzle collection, which is released into the public domain (CC0). Lichess is not affiliated with or endorsing CCU. <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">Puzzle data and licence ↗</a></p>
@@ -511,8 +522,12 @@ m.onclick=()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded'
 n.onclick=e=>{if(e.target.tagName==='A'){n.classList.remove('open');m.setAttribute('aria-expanded',false)}};
 /* ---- CCU Training Centre: Lichess-powered open puzzle practice ---- */
 const TRN={
- chess:null,puzzle:null,playerColor:'w',selected:null,solutionIndex:0,solved:false,loading:false,
- monthly:0,monthKey:'',cooldownUntil:0,attempts:0,lastMove:null
+ chess:null,puzzle:null,pool:[],poolMonth:'',currentPuzzleId:'',playerColor:'w',selected:null,
+ solutionIndex:0,solved:false,loading:false,monthly:0,monthKey:'',solvedIds:[],
+ cooldownUntil:0,attempts:0,lastMove:null
+};
+const TRN_BANKS={
+ month_01:{label:'December 2026',file:'./data/month-01-puzzles.b64'}
 };
 const TRN_PIECES={
  w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},
@@ -527,22 +542,26 @@ const TRN_HINTS={
  defensiveMove:'First identify your opponent’s threat. Which move neutralises it?',
  opening:'Look for development, king safety and tactical weaknesses around the centre.'
 };
-function trnMonthKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function trnMonthKey(){return $('#trn-month').value||'month_01'}
 function trnReadCount(){
- const key=trnMonthKey();let count=0;
- try{count=Number(localStorage.getItem('ccu-training-'+key)||0)}catch(e){}
- TRN.monthKey=key;TRN.monthly=Number.isFinite(count)?Math.max(0,count):0;
+ const key=trnMonthKey();let ids=[];
+ try{
+  const stored=JSON.parse(localStorage.getItem('ccu-training-'+key)||'[]');
+  if(Array.isArray(stored))ids=stored.map(String);
+ }catch(e){}
+ TRN.monthKey=key;TRN.solvedIds=Array.from(new Set(ids));TRN.monthly=TRN.solvedIds.length;
 }
 function trnSaveCount(){
- try{localStorage.setItem('ccu-training-'+TRN.monthKey,String(TRN.monthly))}catch(e){}
+ try{localStorage.setItem('ccu-training-'+TRN.monthKey,JSON.stringify(TRN.solvedIds))}catch(e){}
 }
 function trnRenderGoal(){
- const n=TRN.monthly,pct=Math.min(100,n/1000*100);
+ const n=TRN.monthly,pct=Math.min(100,n/1000*100),bank=TRN_BANKS[TRN.monthKey];
+ $('#trn-goal-label').textContent=(bank?bank.label.toUpperCase():'MONTHLY')+' CHALLENGE';
  $('#trn-goal-count').textContent=n.toLocaleString()+' / 1,000';
- $('#trn-goal-caption').textContent=n>=1000?'Monthly goal complete. Brilliant work!':(1000-n).toLocaleString()+' more to reach this month’s 1,000-puzzle goal.';
+ $('#trn-goal-caption').textContent=n>=1000?'Month complete — all 1,000 puzzles solved!':(1000-n).toLocaleString()+' puzzles left in this month’s 1,000-puzzle goal.';
  $('#trn-goal-fill').style.width=pct+'%';
  $('#trn-goal-bar').setAttribute('aria-valuenow',String(Math.min(1000,n)));
- $('#trn-puzzle-count').textContent='Solved this month: '+n.toLocaleString();
+ $('#trn-puzzle-count').textContent='Solved in this set: '+n.toLocaleString()+' / 1,000';
 }
 function trnStatus(message,type){
  const el=$('#trn-status');el.textContent=message;el.className='trn-status'+(type?' '+type:'');
@@ -607,7 +626,11 @@ function trnTryMove(from,to){
  }
  trnRenderBoard();
  if(TRN.solutionIndex>=(TRN.puzzle.solution||[]).length){
-  TRN.solved=true;TRN.monthly++;trnSaveCount();trnRenderGoal();
+  TRN.solved=true;
+  if(TRN.currentPuzzleId&&!TRN.solvedIds.includes(String(TRN.currentPuzzleId))){
+   TRN.solvedIds.push(String(TRN.currentPuzzleId));TRN.monthly=TRN.solvedIds.length;
+   trnSaveCount();trnRenderGoal();
+  }
   trnStatus('Correct! Puzzle solved in '+(TRN.attempts+1)+' attempt'+(TRN.attempts===0?'':'s')+'. Great calculation.','success');
  }else trnStatus('Good move. Keep calculating — there is more to find.','success');
 }
@@ -634,27 +657,60 @@ function trnSetPuzzle(data){
  if(!data||!data.puzzle||!data.puzzle.fen||!Array.isArray(data.puzzle.solution)||!data.puzzle.solution.length)throw new Error('Lichess returned a puzzle without a playable position.');
  const game=new Chess(data.puzzle.fen);
  if(game.game_over())throw new Error('This puzzle position is already over. Please request another.');
- TRN.chess=game;TRN.puzzle=data.puzzle;TRN.playerColor=game.turn();TRN.selected=null;TRN.solutionIndex=0;TRN.solved=false;TRN.attempts=0;TRN.lastMove=null;
+ TRN.chess=game;TRN.puzzle=data.puzzle;TRN.currentPuzzleId=String(data.puzzle.id||'');TRN.playerColor=game.turn();TRN.selected=null;TRN.solutionIndex=0;TRN.solved=false;TRN.attempts=0;TRN.lastMove=null;
  $('#trn-rating').textContent='Puzzle rating · '+Number(data.puzzle.rating||1500).toLocaleString();
  $('#trn-themes').textContent=(data.puzzle.themes||[]).slice(0,3).map(t=>t.replace(/([A-Z])/g,' $1')).join(' · ');
  trnRenderBoard();trnStatus('Your move. Find the best continuation.');
 }
+async function trnLoadBank(){
+ const key=trnMonthKey(),bank=TRN_BANKS[key];
+ if(!bank)throw new Error('This monthly puzzle set has not been added yet.');
+ if(TRN.poolMonth===key&&TRN.pool.length===1000)return;
+ trnStatus('Loading '+bank.label+' puzzle collection…');
+ const response=await fetch(bank.file,{cache:'force-cache'});
+ if(!response.ok)throw new Error('Could not load the monthly puzzle file (HTTP '+response.status+').');
+ const encoded=(await response.text()).trim(),binary=atob(encoded);
+ const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ if(typeof DecompressionStream!=='function')throw new Error('This browser cannot unpack the puzzle file. Please update Firefox and try again.');
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const rows=JSON.parse(await new Response(stream).text());
+ if(!Array.isArray(rows)||rows.length!==1000)throw new Error('The monthly puzzle file is incomplete. Expected exactly 1,000 puzzles.');
+ TRN.pool=rows;TRN.poolMonth=key;
+}
+function trnThemeMatches(themes,theme){
+ if(!theme)return true;
+ if(theme==='mate')return themes.some(t=>t==='mate'||t.startsWith('mateIn'));
+ return themes.includes(theme);
+}
 async function trnLoadPuzzle(){
  if(TRN.loading)return;
- if(Date.now()<TRN.cooldownUntil){const seconds=Math.ceil((TRN.cooldownUntil-Date.now())/1000);trnStatus('Lichess asked us to pause requests. Try again in '+seconds+' seconds.');return}
  if(typeof Chess!=='function'){trnStatus('The chess rules library did not load. Check your connection and refresh the page.','error');return}
  TRN.loading=true;$('#trn-next').disabled=true;$('#trn-next').textContent='Loading…';$('#trn-hint').disabled=true;$('#trn-solution').disabled=true;
- trnStatus('Fetching a fresh CCU practice position…');
  try{
-  const theme=$('#trn-theme').value,difficulty=$('#trn-difficulty').value,params=new URLSearchParams({difficulty});
-  if(theme)params.set('angle',theme);
-  const response=await fetch('https://lichess.org/api/puzzle/next?'+params.toString(),{headers:{Accept:'application/json'}});
-  if(response.status===429){TRN.cooldownUntil=Date.now()+60000;throw new Error('Lichess is rate-limiting puzzle requests. Please wait one minute before trying again.')}
-  if(response.status===401||response.status===403)throw new Error('Lichess did not allow an anonymous puzzle request. Use the “More training on Lichess” link for now.');
-  if(!response.ok)throw new Error('Puzzle service returned HTTP '+response.status+'. Please try again.');
-  const data=await response.json();trnSetPuzzle(data);
+  const key=trnMonthKey(),difficulty=$('#trn-difficulty').value,theme=$('#trn-theme').value;
+  await trnLoadBank();
+  const ranges={easier:[0,1300],normal:[1300,1750],harder:[1750,2050],hardest:[2050,10000]};
+  const range=ranges[difficulty]||ranges.normal,solved=new Set(TRN.solvedIds);
+  let candidates=TRN.pool.filter(row=>{
+   const rating=Number(row[3]),themes=Array.isArray(row[4])?row[4]:[];
+   return !solved.has(String(row[0]))&&rating>=range[0]&&rating<range[1]&&trnThemeMatches(themes,theme);
+  });
+  if(candidates.length>1)candidates=candidates.filter(row=>String(row[0])!==TRN.currentPuzzleId);
+  if(!candidates.length){
+   TRN.chess=null;TRN.puzzle=null;TRN.currentPuzzleId='';trnRenderBoard();
+   const remaining=TRN.pool.filter(row=>!solved.has(String(row[0]))).length;
+   trnStatus(remaining===0?'Brilliant! You have solved all 1,000 puzzles in '+TRN_BANKS[key].label+'.':'No unsolved puzzles match these filters. Change the theme or difficulty.','success');
+   return;
+  }
+  const row=candidates[Math.floor(Math.random()*candidates.length)];
+  const [id,fen,moveText,rating,themes]=row,moves=String(moveText||'').trim().split(/\\s+/).filter(Boolean);
+  if(moves.length<2)throw new Error('A puzzle in this file has an incomplete move line.');
+  const position=new Chess(fen),first=trnParseUci(moves[0]);
+  if(!first||!position.move(first))throw new Error('Could not prepare the starting position for puzzle '+id+'.');
+  TRN.currentPuzzleId=String(id);
+  trnSetPuzzle({puzzle:{id:String(id),fen:position.fen(),solution:moves.slice(1),rating:Number(rating),themes:Array.isArray(themes)?themes:[]}});
  }catch(error){
-  TRN.chess=null;TRN.puzzle=null;$('#trn-board').innerHTML='<div class="trn-board-loading">Puzzle unavailable right now.</div>';
+  TRN.chess=null;TRN.puzzle=null;TRN.currentPuzzleId='';$('#trn-board').innerHTML='<div class="trn-board-loading">Puzzle unavailable right now.</div>';
   trnStatus((error&&error.message)||'Could not load a puzzle. Please try again.','error');
  }finally{
   TRN.loading=false;$('#trn-next').disabled=false;$('#trn-next').textContent='Next puzzle';
@@ -679,6 +735,9 @@ $('#trn-solution').onclick=trnShowSolution;
 $('#trn-next').onclick=trnLoadPuzzle;
 $('#trn-theme').onchange=trnLoadPuzzle;
 $('#trn-difficulty').onchange=trnLoadPuzzle;
+$('#trn-month').onchange=()=>{
+ TRN.pool=[];TRN.poolMonth='';TRN.currentPuzzleId='';trnReadCount();trnRenderGoal();trnLoadPuzzle();
+};
 trnReadCount();trnRenderGoal();trnLoadPuzzle();
 
 const root=document.documentElement,tb=$('#theme');
