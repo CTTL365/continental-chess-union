@@ -310,6 +310,58 @@ footer .wrap>div{min-width:0}
  .bar>nav>ul{justify-content:center;gap:clamp(14px,1.4vw,26px)}
  .bar>.acts{justify-self:end}
 }
+ 
+/* ---- CCU hybrid training centre ---- */
+.trn-wrap{display:flex;flex-direction:column;gap:26px}
+.trn-intro{max-width:760px}
+.trn-intro h2{margin:0 0 10px}
+.trn-intro .sub{margin:0;max-width:690px}
+.trn-eyebrow{display:block;color:var(--mute);font:800 10px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.trn-monthly{padding:20px 22px;border:1px solid var(--line);border-top:3px solid var(--red);background:var(--bg2)}
+.trn-goal-copy{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.trn-goal-copy strong{display:block;font:800 clamp(24px,4vw,34px) Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.trn-goal-copy p{margin:0;color:var(--mute);font:600 13px Montserrat,sans-serif;text-align:right}
+.trn-progress{height:10px;background:var(--line);overflow:hidden}
+.trn-progress span{display:block;width:0;height:100%;background:var(--red);transition:width .25s ease}
+.trn-monthly small{display:block;margin-top:10px;color:var(--mute);font:500 11px Montserrat,sans-serif}
+.trn-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.trn-card{min-width:0;border:1px solid var(--line);background:var(--bg);padding:20px}
+.trn-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+.trn-card-head h3{font:800 22px/1.2 Montserrat,sans-serif;margin:0 0 6px}
+.trn-card-head p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+.trn-live-dot,.trn-lab-mark{flex:0 0 auto;border:1px solid var(--red);color:var(--red);padding:5px 8px;font:800 10px Montserrat,sans-serif;letter-spacing:.1em}
+.trn-embed{width:100%;background:var(--bg2);display:flex;justify-content:center;overflow:hidden}
+.trn-embed iframe{display:block;width:100%;max-width:460px;height:500px;border:0;background:var(--bg2)}
+.trn-card-foot,.trn-puzzle-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:13px;color:var(--mute);font:500 11px Montserrat,sans-serif}
+.trn-card-foot a,.trn-puzzle-foot a,.trn-attribution a{color:var(--red);text-decoration:none;font-weight:700}
+.trn-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 13px}
+.trn-controls label{display:flex;flex-direction:column;gap:6px;min-width:0}
+.trn-controls label span{font:800 10px Montserrat,sans-serif;letter-spacing:.1em;color:var(--mute)}
+.trn-controls select{width:100%;min-width:0;padding:10px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px Montserrat,sans-serif}
+.trn-puzzle-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;color:var(--mute);font:600 11px Montserrat,sans-serif}
+.trn-board-wrap{width:100%;max-width:500px;margin:0 auto}
+.trn-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1;border:2px solid var(--ink);background:var(--bg2);touch-action:pan-y;user-select:none}
+.trn-square{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;border:0;padding:0;cursor:pointer;font-size:clamp(24px,4.6vw,48px);line-height:1;background:#eee8d5}
+.trn-square.light{background:#eee8d5}
+.trn-square.dark{background:#9a7658}
+.trn-square.selected{box-shadow:inset 0 0 0 4px #d2322e}
+.trn-square.last-move:after{content:"";position:absolute;inset:0;background:rgba(224,190,70,.28);pointer-events:none}
+.trn-piece{position:relative;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
+.trn-piece.white{color:#fff;text-shadow:0 0 2px #111,0 0 2px #111,0 0 1px #111}
+.trn-piece.black{color:#17120f;text-shadow:0 1px 1px rgba(255,255,255,.32)}
+.trn-square:focus-visible{outline:3px solid var(--red);outline-offset:-3px;z-index:2}
+.trn-board-loading{grid-column:1/-1;display:flex;align-items:center;justify-content:center;padding:28px;color:var(--mute);font:600 13px Montserrat,sans-serif}
+.trn-status{min-height:48px;margin:13px 0 10px;padding:11px 12px;border-left:3px solid var(--line);background:var(--bg2);color:var(--ink);font:600 13px/1.45 Montserrat,sans-serif}
+.trn-status.success{border-left-color:#21865a}
+.trn-status.error{border-left-color:var(--red)}
+.trn-actions{display:flex;flex-wrap:wrap;gap:8px}
+.trn-actions .btn{font-size:12px;padding:10px 13px}
+.trn-puzzle-foot{margin-top:2px;border-top:1px solid var(--line)}
+.trn-attribution{margin:0;color:var(--mute);font:500 11px/1.6 Montserrat,sans-serif}
+.trn-attribution a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1000px){.trn-grid{grid-template-columns:minmax(0,1fr)}.trn-daily{order:1}.trn-lab{order:2}.trn-embed iframe{max-width:500px}}
+@media(max-width:600px){.trn-wrap{gap:20px}.trn-card{padding:14px}.trn-card-head h3{font-size:19px}.trn-goal-copy{align-items:flex-start;flex-direction:column;gap:4px}.trn-goal-copy p{text-align:left}.trn-embed iframe{height:480px}.trn-controls{grid-template-columns:minmax(0,1fr)}.trn-actions .btn{flex:1 1 auto;justify-content:center}.trn-square{font-size:clamp(22px,9vw,38px)}}
+
 </style></head><body>
 <a class="skip" href="#top">Skip to content</a>
 <header><div class="wrap bar">
@@ -336,13 +388,40 @@ footer .wrap>div{min-width:0}
 <div><h3>Database and Analysis</h3><p>Search games, import PGN, explore openings and analyze on a board.</p><a href="#openings">Opening Explorer</a><a href="#analysis">Analysis board</a></div>
 </div></div></section>
 
-<section id="training"><div class="wrap two">
-<div><div class="board" id="board" role="group" aria-label="Puzzle board, white to move"></div></div>
-<div><span class="tag">Sample puzzle</span><h2>White to move. Mate in one.</h2>
-<p class="sub" style="margin-bottom:8px">Click a piece, then click its destination square.</p>
-<div id="msg" role="status" aria-live="polite"></div>
-<div class="btns"><button class="btn" id="hint">Show hint</button><button class="btn" id="reset">Reset</button></div>
-<p class="sub" style="margin-top:28px;font-size:15px">This is a demo. It checks one stored answer and is not a chess engine. Legal-move validation, more puzzles and streaks are planned for the Training phase.</p></div>
+<section id="training" aria-labelledby="training-title"><div class="wrap trn-wrap">
+<div class="trn-intro">
+ <span class="tag">CCU TRAINING CENTRE</span>
+ <h2 id="training-title">Train like a champion.</h2>
+ <p class="sub">Build your tactical vision, calculate accurately and sharpen your chess — one position at a time.</p>
+</div>
+<div class="trn-monthly">
+ <div class="trn-goal-copy">
+  <div><span class="trn-eyebrow">THE CCU MONTHLY CHALLENGE</span><strong id="trn-goal-count">0 / 1,000</strong></div>
+  <p id="trn-goal-caption">Solve 1,000 puzzles this month.</p>
+ </div>
+ <div class="trn-progress" role="progressbar" aria-label="Monthly CCU puzzle goal" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="trn-goal-bar"><span id="trn-goal-fill"></span></div>
+ <small>Progress is saved on this device. Only correctly solved CCU Practice puzzles count.</small>
+</div>
+<div class="trn-grid">
+ <article class="trn-card trn-daily">
+  <div class="trn-card-head"><div><span class="trn-eyebrow">FROM LICHESS</span><h3>Daily Puzzle</h3><p>One shared challenge, refreshed by Lichess every day.</p></div><span class="trn-live-dot">DAILY</span></div>
+  <div class="trn-embed"><iframe src="https://lichess.org/training/frame?theme=brown&amp;bg=system" title="Lichess Daily Chess Puzzle" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="trn-card-foot"><span>Play the official daily challenge inside CCU.</span><a href="https://lichess.org/training/daily" target="_blank" rel="noopener">Open on Lichess ↗</a></div>
+ </article>
+ <article class="trn-card trn-lab">
+  <div class="trn-card-head"><div><span class="trn-eyebrow">CCU PUZZLE LAB</span><h3>Choose your challenge</h3><p>Practice in CCU with a new position from the open puzzle bank.</p></div><span class="trn-lab-mark">CCU</span></div>
+  <div class="trn-controls">
+   <label><span>THEME</span><select id="trn-theme"><option value="">Mixed tactics</option><option value="fork">Forks</option><option value="pin">Pins</option><option value="mate">Checkmate</option><option value="endgame">Endgames</option><option value="sacrifice">Sacrifices</option><option value="defensiveMove">Defensive moves</option><option value="opening">Opening tactics</option></select></label>
+   <label><span>DIFFICULTY</span><select id="trn-difficulty"><option value="easier">Easier</option><option value="normal" selected>Normal</option><option value="harder">Harder</option><option value="hardest">Hardest</option></select></label>
+  </div>
+  <div class="trn-puzzle-meta"><span id="trn-rating">Waiting for puzzle…</span><span id="trn-themes"></span></div>
+  <div class="trn-board-wrap"><div class="trn-board" id="trn-board" role="group" aria-label="Interactive chess puzzle board"><div class="trn-board-loading">Loading your first puzzle…</div></div></div>
+  <div class="trn-status" id="trn-status" role="status" aria-live="polite">Finding a position for you…</div>
+  <div class="trn-actions"><button class="btn" type="button" id="trn-hint">Hint</button><button class="btn" type="button" id="trn-solution">Show solution</button><button class="btn p" type="button" id="trn-next">Next puzzle</button></div>
+  <div class="trn-puzzle-foot"><span id="trn-puzzle-count">Solved this month: 0</span><a href="https://lichess.org/training" target="_blank" rel="noopener">More training on Lichess ↗</a></div>
+ </article>
+</div>
+<p class="trn-attribution">CCU Practice uses puzzles from the Lichess open puzzle collection, which is released into the public domain (CC0). Lichess is not affiliated with or endorsing CCU. <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">Puzzle data and licence ↗</a></p>
 </div></section>
 
 <section id="rankings"><div class="wrap">
@@ -423,30 +502,184 @@ footer .wrap>div{min-width:0}
      std / rap / blz = [rating, rankInTop100, placesMoved]; a key exists only for players in that Top 100.
      placesMoved is null while no previous list is loaded (positive = up, negative = down, 0 = unchanged, "new"). -->
 <script id="fide-data" type="application/json">{"meta":{"label":"FIDE rating list of November 2026","list":"2026-11","imported":"2026-11-27","live":false,"sources":[{"label":"FIDE rating lists","url":"https://ratings.fide.com/download_lists.phtml"}]},"federations":{"NO":"Norway","US":"United States","UZ":"Uzbekistan","IN":"India","DE":"Germany","CN":"China","FR":"France","NL":"Netherlands","PL":"Poland","VN":"Vietnam","IR":"Iran","TR":"Türkiye","RU":"Russia","HU":"Hungary","FIDE":"FIDE (neutral flag)","AZ":"Azerbaijan","BG":"Bulgaria","RS":"Serbia","AM":"Armenia","UA":"Ukraine","ENG":"England","ES":"Spain","RO":"Romania","MX":"Mexico","UY":"Uruguay","HR":"Croatia","IL":"Israel","GR":"Greece","AT":"Austria","BY":"Belarus","SI":"Slovenia","CU":"Cuba","CH":"Switzerland","PY":"Paraguay","BE":"Belgium","PE":"Peru","SE":"Sweden","GE":"Georgia","EG":"Egypt","CZ":"Czechia","AE":"United Arab Emirates","AR":"Argentina","FI":"Finland","AU":"Australia"},"players":[{"id":"magnus-carlsen","name":"Magnus Carlsen","title":"GM","fed":"NO","born":1990,"fide":null,"std":[2823,1,null],"rap":[2801,1,null],"blz":[2860,1,null]},{"id":"hikaru-nakamura","name":"Hikaru Nakamura","title":"GM","fed":"US","born":1987,"fide":"2016192","std":[2792,2,null],"rap":[2718,8,null],"blz":[2800,3,null]},{"id":"fabiano-caruana","name":"Fabiano Caruana","title":"GM","fed":"US","born":1992,"fide":null,"std":[2783,3,null],"rap":[2687,20,null],"blz":[2738,9,null]},{"id":"javokhir-sindarov","name":"Javokhir Sindarov","title":"GM","fed":"UZ","born":2005,"fide":"14205483","std":[2782,4,null],"rap":[2755,2,null],"blz":[2725,13,null]},{"id":"nodirbek-abdusattorov","name":"Nodirbek Abdusattorov","title":"GM","fed":"UZ","born":2004,"fide":"14204118","std":[2772,5,null],"rap":[2704,13,null],"blz":[2819,2,null]},{"id":"wesley-so","name":"Wesley So","title":"GM","fed":"US","born":1993,"fide":"5202213","std":[2771,6,null],"rap":[2704,12,null],"blz":[2745,8,null]},{"id":"praggnanandhaa","name":"Praggnanandhaa","title":"GM","fed":"IN","born":2005,"fide":null,"aka":["Praggnanandhaa R","R Praggnanandhaa"],"std":[2763,7,null],"rap":[2733,7,null],"blz":[2712,19,null]},{"id":"wei-yi","name":"Wei Yi","title":"GM","fed":"CN","born":1999,"fide":null,"aka":["Yi Wei"],"std":[2761,8,null],"rap":[2704,14,null],"blz":[2709,22,null]},{"id":"vincent-keymer","name":"Vincent Keymer","title":"GM","fed":"DE","born":2004,"fide":null,"std":[2761,9,null],"rap":[2635,48,null],"blz":[2628,60,null]},{"id":"alireza-firouzja","name":"Alireza Firouzja","title":"GM","fed":"FR","born":2003,"fide":null,"std":[2757,10,null],"rap":[2737,6,null],"blz":[2797,4,null]},{"id":"anish-giri","name":"Anish Giri","title":"GM","fed":"NL","born":1994,"fide":"24116068","std":[2747,11,null],"rap":[2656,35,null],"blz":[2636,55,null]},{"id":"arjun-erigaisi","name":"Arjun Erigaisi","title":"GM","fed":"IN","born":2003,"fide":"35009192","aka":["Erigaisi Arjun"],"std":[2746,12,null],"rap":[2740,4,null],"blz":[2766,6,null]},{"id":"jan-krzysztof-duda","name":"Jan-Krzysztof Duda","title":"GM","fed":"PL","born":1998,"fide":null,"std":[2741,13,null],"rap":[2685,23,null],"blz":[2704,24,null]},{"id":"viswanathan-anand","name":"Viswanathan Anand","title":"GM","fed":"IN","born":1969,"fide":null,"std":[2739,14,null],"rap":[2694,17,null],"blz":[2706,23,null]},{"id":"leinier-dominguez","name":"Leinier Domínguez","title":"GM","fed":"US","born":1983,"fide":null,"aka":["Leinier Dominguez Perez"],"std":[2732,15,null],"rap":[2641,42,null],"blz":[2604,95,null]},{"id":"le-quang-liem","name":"Lê Quang Liêm","title":"GM","fed":"VN","born":1991,"fide":null,"aka":["Quang Liem Le"],"std":[2732,16,null],"rap":[2626,56,null],"blz":[2675,34,null]},{"id":"ding-liren","name":"Ding Liren","title":"GM","fed":"CN","born":1992,"fide":null,"aka":["Liren Ding"],"std":[2723,17,null],"rap":[2689,18,null],"blz":[2736,10,null]},{"id":"amin-tabatabaei","name":"Amin Tabatabaei","title":"GM","fed":"IR","born":2001,"fide":null,"aka":["M Amin Tabatabaei","M. Amin Tabatabaei"],"std":[2720,18,null],"blz":[2611,83,null]},{"id":"nihal-sarin","name":"Nihal Sarin","title":"GM","fed":"IN","born":2004,"fide":null,"std":[2720,19,null],"rap":[2712,9,null],"blz":[2721,15,null]},{"id":"levon-aronian","name":"Levon Aronian","title":"GM","fed":"US","born":1982,"fide":null,"std":[2719,20,null],"rap":[2738,5,null],"blz":[2714,17,null]},{"id":"yagz-kaan-erdogmus","name":"Yağız Kaan Erdoğmuş","title":"GM","fed":"TR","born":2011,"fide":"44599790","aka":["Yagiz Kaan Erdogmus"],"std":[2719,21,null]},{"id":"ian-nepomniachtchi","name":"Ian Nepomniachtchi","title":"GM","fed":"RU","born":1990,"fide":null,"std":[2719,22,null],"rap":[2748,3,null],"blz":[2765,7,null]},{"id":"peter-svidler","name":"Peter Svidler","title":"GM","fed":"FIDE","born":1976,"fide":"4102142","rap":[2686,22,null],"blz":[2684,31,null]},{"id":"richard-rapport","name":"Richárd Rapport","title":"GM","fed":"HU","born":1996,"fide":null,"aka":["Richard Rapport"],"std":[2718,23,null],"rap":[2680,24,null],"blz":[2616,76,null]},{"id":"jorden-van-foreest","name":"Jorden van Foreest","title":"GM","fed":"NL","born":1999,"fide":null,"aka":["Jorden Van Foreest"],"std":[2715,24,null],"blz":[2659,40,null]},{"id":"dmitry-andreikin","name":"Dmitry Andreikin","title":"GM","fed":"FIDE","born":1990,"fide":null,"std":[2714,25,null],"rap":[2676,26,null],"blz":[2686,28,null]},{"id":"gukesh-d","name":"Gukesh D","title":"GM","fed":"IN","born":2006,"fide":null,"std":[2710,26,null],"rap":[2686,21,null],"blz":[2659,38,null]},{"id":"shakhriyar-mamedyarov","name":"Shakhriyar Mamedyarov","title":"GM","fed":"AZ","born":1985,"fide":null,"std":[2709,27,null],"rap":[2663,33,null],"blz":[2612,82,null]},{"id":"maxime-vachier-lagrave","name":"Maxime Vachier-Lagrave","title":"GM","fed":"FR","born":1990,"fide":null,"std":[2707,28,null],"rap":[2712,10,null],"blz":[2734,11,null]},{"id":"yu-yangyi","name":"Yu Yangyi","title":"GM","fed":"CN","born":1994,"fide":null,"aka":["Yangyi Yu"],"std":[2705,29,null],"rap":[2679,25,null],"blz":[2722,14,null]},{"id":"parham-maghsoodloo","name":"Parham Maghsoodloo","title":"GM","fed":"IR","born":2000,"fide":null,"std":[2705,30,null],"rap":[2689,19,null],"blz":[2638,53,null]},{"id":"sergey-karjakin","name":"Sergey Karjakin","title":"GM","fed":"RU","born":1990,"fide":"14109603","rap":[2668,30,null],"blz":[2618,74,null]},{"id":"nodirbek-yakubboev","name":"Nodirbek Yakubboev","title":"GM","fed":"UZ","born":2002,"fide":null,"std":[2701,31,null],"rap":[2615,80,null]},{"id":"hans-niemann","name":"Hans Niemann","title":"GM","fed":"US","born":2003,"fide":null,"aka":["Hans Moke Niemann"],"std":[2697,32,null],"rap":[2675,27,null],"blz":[2711,20,null]},{"id":"veselin-topalov","name":"Veselin Topalov","title":"GM","fed":"BG","born":1975,"fide":null,"std":[2695,33,null],"rap":[2607,98,null]},{"id":"wang-hao","name":"Wang Hao","title":"GM","fed":"CN","born":1989,"fide":null,"aka":["Hao Wang"],"std":[2694,34,null],"rap":[2628,53,null],"blz":[2649,46,null]},{"id":"vidit-gujrathi","name":"Vidit Gujrathi","title":"GM","fed":"IN","born":1994,"fide":null,"aka":["Santosh Gujrathi Vidit"],"std":[2693,35,null],"rap":[2625,58,null],"blz":[2677,33,null]},{"id":"aydn-suleymanl","name":"Aydın Süleymanlı","title":"GM","fed":"AZ","born":2005,"fide":null,"aka":["Aydin Suleymanli"],"std":[2692,36,null]},{"id":"vladimir-fedoseev","name":"Vladimir Fedoseev","title":"GM","fed":"SI","born":1995,"fide":null,"std":[2691,37,null],"rap":[2701,15,null],"blz":[2726,12,null]},{"id":"dariusz-swiercz","name":"Dariusz Swiercz","title":"GM","fed":"US","born":1994,"fide":"1126881","rap":[2646,37,null]},{"id":"yuri-drozdovskij","name":"Yuri Drozdovskij","title":"GM","fed":"UA","born":1984,"fide":"14107180","blz":[2663,37,null]},{"id":"teimour-radjabov","name":"Teimour Radjabov","title":"GM","fed":"AZ","born":1987,"fide":null,"std":[2689,38,null],"rap":[2640,43,null],"blz":[2659,39,null]},{"id":"etienne-bacrot","name":"Etienne Bacrot","title":"GM","fed":"FR","born":1983,"fide":"605506","rap":[2645,38,null]},{"id":"awonder-liang","name":"Awonder Liang","title":"GM","fed":"US","born":2003,"fide":null,"std":[2685,39,null]},{"id":"volodymyr-onyshchuk","name":"Volodymyr Onyshchuk","title":"GM","fed":"UA","born":1991,"fide":"14114038","rap":[2643,39,null]},{"id":"samuel-sevian","name":"Samuel Sevian","title":"GM","fed":"US","born":2000,"fide":null,"std":[2684,40,null],"rap":[2664,31,null],"blz":[2658,41,null]},{"id":"jules-moussard","name":"Jules Moussard","title":"GM","fed":"FR","born":1995,"fide":"642908","rap":[2642,40,null],"blz":[2653,44,null]},{"id":"andrey-esipenko","name":"Andrey Esipenko","title":"GM","fed":"RU","born":2002,"fide":null,"std":[2683,41,null],"rap":[2658,34,null],"blz":[2645,50,null]},{"id":"erwin-l-ami","name":"Erwin L'Ami","title":"GM","fed":"NL","born":1985,"fide":"1007998","rap":[2642,41,null]},{"id":"pranav-venkatesh","name":"Pranav Venkatesh","title":"GM","fed":"IN","born":2006,"fide":null,"aka":["V Pranav"],"std":[2679,42,null]},{"id":"aleksandar-indjic","name":"Aleksandar Indjic","title":"GM","fed":"RS","born":1995,"fide":"911925","blz":[2657,42,null]},{"id":"alexey-sarana","name":"Alexey Sarana","title":"GM","fed":"RS","born":2000,"fide":null,"std":[2679,43,null],"rap":[2650,36,null],"blz":[2667,36,null]},{"id":"pranesh-m","name":"Pranesh M","title":"GM","fed":"IN","born":2006,"fide":"35028600","std":[2673,44,null]},{"id":"gata-kamsky","name":"Gata Kamsky","title":"GM","fed":"FR","born":1974,"fide":"2000024","rap":[2639,44,null]},{"id":"chithambaram-aravindh","name":"Chithambaram Aravindh","title":"GM","fed":"IN","born":1999,"fide":null,"aka":["Chithambaram VR Aravindh","Chithambaram VR. Aravindh"],"std":[2673,45,null],"rap":[2612,83,null]},{"id":"jeffery-xiong","name":"Jeffery Xiong","title":"GM","fed":"US","born":2000,"fide":null,"std":[2671,46,null]},{"id":"evgeny-tomashevsky","name":"Evgeny Tomashevsky","title":"GM","fed":"RU","born":1987,"fide":"4147235","rap":[2638,46,null]},{"id":"matthias-blubaum","name":"Matthias Blübaum","title":"GM","fed":"DE","born":1997,"fide":null,"aka":["Matthias Bluebaum"],"std":[2671,47,null],"blz":[2608,86,null]},{"id":"martyn-kravtsiv","name":"Martyn Kravtsiv","title":"GM","fed":"UA","born":1990,"fide":"14113147","rap":[2635,47,null],"blz":[2694,27,null]},{"id":"haik-martirosyan","name":"Haik Martirosyan","title":"GM","fed":"AM","born":2000,"fide":null,"aka":["Haik M Martirosyan","Haik M. Martirosyan"],"std":[2669,48,null],"rap":[2625,57,null],"blz":[2686,29,null]},{"id":"pavel-eljanov","name":"Pavel Eljanov","title":"GM","fed":"UA","born":1983,"fide":null,"std":[2665,49,null],"rap":[2605,99,null]},{"id":"illya-nyzhnyk","name":"Illya Nyzhnyk","title":"GM","fed":"UA","born":1996,"fide":"14118084","rap":[2633,49,null]},{"id":"vladimir-akopian","name":"Vladimir Akopian","title":"GM","fed":"US","born":1971,"fide":"13300032","blz":[2645,49,null]},{"id":"david-howell","name":"David Howell","title":"GM","fed":"ENG","born":1990,"fide":null,"aka":["David W L Howell"],"std":[2665,50,null]},{"id":"baadur-jobava","name":"Baadur Jobava","title":"GM","fed":"GE","born":1983,"fide":"13601520","rap":[2631,50,null],"blz":[2610,84,null]},{"id":"volodar-murzin","name":"Volodar Murzin","title":"GM","fed":"FIDE","born":2006,"fide":"44155573","std":[2663,51,null],"rap":[2631,51,null],"blz":[2670,35,null]},{"id":"peter-leko","name":"Peter Leko","title":"GM","fed":"HU","born":1979,"fide":"703303","std":[2663,52,null],"rap":[2700,16,null]},{"id":"nikita-vitiugov","name":"Nikita Vitiugov","title":"GM","fed":"ENG","born":1987,"fide":"4152956","std":[2663,53,null],"rap":[2616,76,null]},{"id":"mahammad-muradli","name":"Mahammad Muradli","title":"GM","fed":"AZ","born":2003,"fide":"13409301","std":[2662,54,null]},{"id":"bogdan-daniel-deac","name":"Bogdan-Daniel Deac","title":"GM","fed":"RO","born":2001,"fide":"1226380","std":[2661,55,null],"rap":[2609,92,null],"blz":[2650,45,null]},{"id":"luka-lenic","name":"Luka Lenic","title":"GM","fed":"SI","born":1988,"fide":"14603853","rap":[2627,55,null]},{"id":"david-anton-guijarro","name":"David Anton Guijarro","title":"GM","fed":"ES","born":1995,"fide":"2285525","std":[2661,56,null],"rap":[2620,70,null]},{"id":"mykola-bortnyk","name":"Mykola Bortnyk","title":"IM","fed":"UA","born":1994,"fide":"14120836","blz":[2635,56,null]},{"id":"pendyala-harikrishna","name":"Pendyala Harikrishna","title":"GM","fed":"IN","born":1986,"fide":null,"aka":["Pentala Harikrishna"],"std":[2659,57,null],"blz":[2620,69,null]},{"id":"murali-karthikeyan","name":"Murali Karthikeyan","title":"GM","fed":"IN","born":1999,"fide":null,"std":[2658,58,null]},{"id":"narayanan-s-l","name":"Narayanan S L","title":"GM","fed":"IN","born":1998,"fide":"5058422","aka":["S L Narayanan"],"blz":[2630,58,null]},{"id":"frederik-svane","name":"Frederik Svane","title":"GM","fed":"DE","born":2004,"fide":"12923044","std":[2657,59,null]},{"id":"grigoriy-oparin","name":"Grigoriy Oparin","title":"GM","fed":"US","born":1997,"fide":"24125890","std":[2656,60,null],"rap":[2611,89,null],"blz":[2655,43,null]},{"id":"vladimir-baklan","name":"Vladimir Baklan","title":"GM","fed":"UA","born":1978,"fide":"14102196","rap":[2624,60,null]},{"id":"rustam-kasimdzhanov","name":"Rustam Kasimdzhanov","title":"GM","fed":"UZ","born":1979,"fide":"14200244","std":[2655,61,null],"rap":[2630,52,null]},{"id":"david-navara","name":"David Navara","title":"GM","fed":"CZ","born":1985,"fide":"309095","blz":[2628,61,null]},{"id":"radoslaw-wojtaszek","name":"Radoslaw Wojtaszek","title":"GM","fed":"PL","born":1987,"fide":"1118358","std":[2654,62,null],"rap":[2611,90,null]},{"id":"szymon-gumularz","name":"Szymon Gumularz","title":"GM","fed":"PL","born":2001,"fide":"1188062","blz":[2626,62,null]},{"id":"daniil-dubov","name":"Daniil Dubov","title":"GM","fed":"RU","born":1996,"fide":"24126055","std":[2654,63,null],"rap":[2668,29,null],"blz":[2779,5,null]},{"id":"jose-eduardo-martinez-alcantara","name":"Jose Eduardo Martinez Alcantara","title":"GM","fed":"MX","born":1999,"fide":"3805662","std":[2654,64,null],"rap":[2614,81,null]},{"id":"ernesto-inarkiev","name":"Ernesto Inarkiev","title":"GM","fed":"RU","born":1985,"fide":"4162722","rap":[2623,64,null]},{"id":"alexander-morozevich","name":"Alexander Morozevich","title":"GM","fed":"RU","born":1977,"fide":"4116992","std":[2654,65,null]},{"id":"karen-h-grigoryan","name":"Karen H. Grigoryan","title":"GM","fed":"AM","born":1995,"fide":"13301004","aka":["Karen H Grigoryan"],"rap":[2622,65,null],"blz":[2619,73,null]},{"id":"vladislav-artemiev","name":"Vladislav Artemiev","title":"GM","fed":"RU","born":1998,"fide":"24101605","std":[2653,66,null],"rap":[2707,11,null],"blz":[2712,18,null]},{"id":"anton-korobov","name":"Anton Korobov","title":"GM","fed":"UA","born":1985,"fide":"14105730","rap":[2622,66,null],"blz":[2647,48,null]},{"id":"federico-perez-ponsa","name":"Federico Perez Ponsa","title":"GM","fed":"AR","born":1993,"fide":"117927","blz":[2621,66,null]},{"id":"xiangzhi-bu","name":"Xiangzhi Bu","title":"GM","fed":"CN","born":1985,"fide":"8601445","std":[2651,67,null],"blz":[2717,16,null]},{"id":"gabriel-sargissian","name":"Gabriel Sargissian","title":"GM","fed":"AM","born":1983,"fide":"13300881","rap":[2622,67,null]},{"id":"eduardo-iturrizaga-bonelli","name":"Eduardo Iturrizaga Bonelli","title":"GM","fed":"ES","born":1989,"fide":"3901211","blz":[2620,67,null]},{"id":"igor-kovalenko","name":"Igor Kovalenko","title":"GM","fed":"UA","born":1988,"fide":"14117908","std":[2651,68,null],"blz":[2610,85,null]},{"id":"ray-robson","name":"Ray Robson","title":"GM","fed":"US","born":1994,"fide":"2023970","std":[2649,69,null],"rap":[2639,45,null],"blz":[2622,64,null]},{"id":"yaroslav-zherebukh","name":"Yaroslav Zherebukh","title":"GM","fed":"US","born":1993,"fide":"14116804","rap":[2622,69,null]},{"id":"ediz-gurel","name":"Ediz Gurel","title":"GM","fed":"TR","born":2008,"fide":"44507356","std":[2649,70,null],"blz":[2599,100,null]},{"id":"tuan-minh-le","name":"Tuan Minh Le","title":"GM","fed":"VN","born":1996,"fide":"12401153","blz":[2620,70,null]},{"id":"sam-shankland","name":"Sam Shankland","title":"GM","fed":"US","born":1991,"fide":"2004887","std":[2648,71,null],"rap":[2624,63,null]},{"id":"sergei-movsesian","name":"Sergei Movsesian","title":"GM","fed":"AM","born":1978,"fide":"310204","blz":[2620,71,null]},{"id":"shant-sargsyan","name":"Shant Sargsyan","title":"GM","fed":"AM","born":2002,"fide":"13306766","std":[2648,72,null],"rap":[2622,68,null]},{"id":"robert-hess","name":"Robert Hess","title":"GM","fed":"US","born":1991,"fide":"2022036","rap":[2617,72,null]},{"id":"rasmus-svane","name":"Rasmus Svane","title":"GM","fed":"DE","born":1997,"fide":"4657101","blz":[2620,72,null]},{"id":"aryan-tari","name":"Aryan Tari","title":"GM","fed":"NO","born":1999,"fide":"1510045","std":[2647,73,null],"blz":[2633,57,null]},{"id":"aryan-chopra","name":"Aryan Chopra","title":"GM","fed":"IN","born":2001,"fide":null,"std":[2646,74,null],"blz":[2603,97,null]},{"id":"carlos-daniel-albornoz-cabrera","name":"Carlos Daniel Albornoz Cabrera","title":"GM","fed":"CU","born":2000,"fide":"3518736","rap":[2616,74,null]},{"id":"raunak-sadhwani","name":"Raunak Sadhwani","title":"GM","fed":"IN","born":2005,"fide":null,"std":[2645,75,null],"blz":[2678,32,null]},{"id":"vadim-milov","name":"Vadim Milov","title":"GM","fed":"CH","born":1972,"fide":"1304364","rap":[2616,75,null]},{"id":"ivan-bocharov","name":"Ivan Bocharov","title":"GM","fed":"RU","born":1990,"fide":"4180887","blz":[2617,75,null]},{"id":"abhimanyu-mishra","name":"Abhimanyu Mishra","title":"GM","fed":"US","born":2009,"fide":"30920019","std":[2644,76,null]},{"id":"aram-hakobyan","name":"Aram Hakobyan","title":"GM","fed":"AM","born":2001,"fide":"13306677","std":[2644,77,null]},{"id":"alexei-shirov","name":"Alexei Shirov","title":"GM","fed":"ES","born":1972,"fide":"2209390","rap":[2615,77,null]},{"id":"maxim-matlakov","name":"Maxim Matlakov","title":"GM","fed":"RU","born":1991,"fide":"4168003","blz":[2614,77,null]},{"id":"marcandria-maurizzi","name":"MarcAndria Maurizzi","title":"GM","fed":"FR","born":2007,"fide":"36083534","std":[2641,78,null]},{"id":"axel-bachmann","name":"Axel Bachmann","title":"GM","fed":"PY","born":1989,"fide":"3700488","rap":[2615,78,null],"blz":[2604,94,null]},{"id":"david-paravyan","name":"David Paravyan","title":"GM","fed":"FIDE","born":1998,"fide":"4194985","blz":[2614,78,null]},{"id":"boris-gelfand","name":"Boris Gelfand","title":"GM","fed":"IL","born":1968,"fide":"2805677","std":[2640,79,null],"rap":[2624,61,null]},{"id":"yue-wang","name":"Yue Wang","title":"GM","fed":"CN","born":1987,"fide":"8601429","rap":[2615,79,null]},{"id":"ahmed-adly","name":"Ahmed Adly","title":"GM","fed":"EG","born":1987,"fide":"10601619","blz":[2613,79,null]},{"id":"alexander-onischuk","name":"Alexander Onischuk","title":"GM","fed":"US","born":1975,"fide":"14101025","std":[2639,80,null],"rap":[2617,73,null],"blz":[2629,59,null]},{"id":"tigran-gharamian","name":"Tigran Gharamian","title":"GM","fed":"FR","born":1984,"fide":"13301527","blz":[2613,80,null]},{"id":"nikolas-theodorou","name":"Nikolas Theodorou","title":"GM","fed":"GR","born":2000,"fide":"4262875","std":[2639,81,null]},{"id":"benjamin-bok","name":"Benjamin Bok","title":"GM","fed":"NL","born":1995,"fide":"1017063","blz":[2612,81,null]},{"id":"kirill-alekseenko","name":"Kirill Alekseenko","title":"GM","fed":"AT","born":1997,"fide":"4135539","std":[2637,82,null],"blz":[2620,68,null]},{"id":"nikola-sedlak","name":"Nikola Sedlak","title":"GM","fed":"RS","born":1983,"fide":"922900","rap":[2614,82,null]},{"id":"robert-hovhannisyan","name":"Robert Hovhannisyan","title":"GM","fed":"AM","born":1991,"fide":"13302507","std":[2637,83,null]},{"id":"shanglei-lu","name":"Shanglei Lu","title":"GM","fed":"CN","born":1995,"fide":"8603332","std":[2637,84,null],"blz":[2710,21,null]},{"id":"vladimir-belous","name":"Vladimir Belous","title":"GM","fed":"RU","born":1993,"fide":"4174003","rap":[2612,84,null]},{"id":"denis-lazavik","name":"Denis Lazavik","title":"GM","fed":"BY","born":2006,"fide":"13515110","std":[2636,85,null],"rap":[2624,62,null],"blz":[2644,51,null]},{"id":"ivan-cheparinov","name":"Ivan Cheparinov","title":"GM","fed":"BG","born":1986,"fide":"2905540","rap":[2612,85,null]},{"id":"andy-woodward","name":"Andy Woodward","title":"GM","fed":"US","born":2010,"fide":"30953499","std":[2635,86,null]},{"id":"jorge-cori","name":"Jorge Cori","title":"GM","fed":"PE","born":1995,"fide":"3802272","rap":[2612,86,null]},{"id":"vasyl-ivanchuk","name":"Vasyl Ivanchuk","title":"GM","fed":"UA","born":1969,"fide":"14100010","std":[2635,87,null],"rap":[2619,71,null],"blz":[2621,65,null]},{"id":"daniel-dardha","name":"Daniel Dardha","title":"GM","fed":"BE","born":2005,"fide":"240990","rap":[2612,87,null]},{"id":"a-r-saleh-salem","name":"A.R. Saleh Salem","title":"GM","fed":"AE","born":1993,"fide":"9301348","aka":["A R Saleh Salem"],"blz":[2608,87,null]},{"id":"mikhail-al-antipov","name":"Mikhail Al. Antipov","title":"GM","fed":"US","born":1997,"fide":"4107012","std":[2633,88,null]},{"id":"nils-grandelius","name":"Nils Grandelius","title":"GM","fed":"SE","born":1993,"fide":"1710400","rap":[2611,88,null]},{"id":"tobias-koelle","name":"Tobias Koelle","title":"IM","fed":"DE","born":2004,"fide":"16207378","blz":[2607,88,null]},{"id":"johan-sebastian-christiansen","name":"Johan-Sebastian Christiansen","title":"GM","fed":"NO","born":1998,"fide":"1512668","std":[2633,89,null]},{"id":"christopher-woojin-yoo","name":"Christopher Woojin Yoo","title":"GM","fed":"US","born":2006,"fide":"30909694","blz":[2606,89,null]},{"id":"rauf-mamedov","name":"Rauf Mamedov","title":"GM","fed":"AZ","born":1988,"fide":"13401653","std":[2632,90,null],"rap":[2628,54,null],"blz":[2648,47,null]},{"id":"julio-e-granda-zuniga","name":"Julio E Granda Zuniga","title":"GM","fed":"PE","born":1967,"fide":"3800024","blz":[2606,90,null]},{"id":"ivan-saric","name":"Ivan Saric","title":"GM","fed":"HR","born":1990,"fide":"14508150","std":[2630,91,null]},{"id":"luke-j-mcshane","name":"Luke J McShane","title":"GM","fed":"ENG","born":1984,"fide":"404853","rap":[2610,91,null]},{"id":"aleksandr-e-usov","name":"Aleksandr E. Usov","title":"IM","fed":"RU","born":2010,"fide":"24257109","aka":["Aleksandr E Usov"],"blz":[2605,91,null]},{"id":"gawain-c-b-maroroa-jones","name":"Gawain C B Maroroa Jones","title":"GM","fed":"ENG","born":1987,"fide":"409561","std":[2630,92,null],"blz":[2601,99,null]},{"id":"toivo-keinanen","name":"Toivo Keinanen","title":"IM","fed":"FI","born":2002,"fide":"509825","blz":[2605,92,null]},{"id":"alexander-grischuk","name":"Alexander Grischuk","title":"GM","fed":"RU","born":1983,"fide":"4126025","std":[2628,93,null],"rap":[2671,28,null],"blz":[2697,25,null]},{"id":"eltaj-safarli","name":"Eltaj Safarli","title":"GM","fed":"AZ","born":1992,"fide":"13402129","rap":[2609,93,null],"blz":[2603,98,null]},{"id":"maxime-lagarde","name":"Maxime Lagarde","title":"GM","fed":"FR","born":1994,"fide":"662399","blz":[2605,93,null]},{"id":"xiangyu-xu","name":"Xiangyu Xu","title":"GM","fed":"CN","born":1999,"fide":"8608288","std":[2628,94,null]},{"id":"sergei-tiviakov","name":"Sergei Tiviakov","title":"GM","fed":"NL","born":1973,"fide":"1008013","rap":[2608,94,null],"blz":[2637,54,null]},{"id":"shamsiddin-vokhidov","name":"Shamsiddin Vokhidov","title":"GM","fed":"UZ","born":2002,"fide":"14204223","std":[2627,95,null]},{"id":"michael-adams","name":"Michael Adams","title":"GM","fed":"ENG","born":1971,"fide":"400041","rap":[2607,95,null],"blz":[2695,26,null]},{"id":"brandon-jacobson","name":"Brandon Jacobson","title":"GM","fed":"US","born":2003,"fide":"30901561","std":[2627,96,null]},{"id":"olexandr-bortnyk","name":"Olexandr Bortnyk","title":"GM","fed":"UA","born":1996,"fide":"14120828","rap":[2607,96,null],"blz":[2684,30,null]},{"id":"anton-smirnov","name":"Anton Smirnov","title":"GM","fed":"AU","born":2001,"fide":"3208923","blz":[2604,96,null]},{"id":"loek-van-wely","name":"Loek Van Wely","title":"GM","fed":"NL","born":1972,"fide":"1000268","std":[2626,97,null]},{"id":"emilio-cordova","name":"Emilio Cordova","title":"GM","fed":"PE","born":1991,"fide":"3801497","rap":[2607,97,null]},{"id":"jaime-santos-latasa","name":"Jaime Santos Latasa","title":"GM","fed":"ES","born":1996,"fide":"2293307","std":[2626,98,null],"rap":[2624,59,null],"blz":[2641,52,null]},{"id":"georg-meier","name":"Georg Meier","title":"GM","fed":"UY","born":1987,"fide":"4675789","std":[2625,99,null]},{"id":"ruslan-ponomariov","name":"Ruslan Ponomariov","title":"GM","fed":"UA","born":1983,"fide":"14103320","std":[2625,100,null],"rap":[2663,32,null],"blz":[2625,63,null]},{"id":"markus-ragger","name":"Markus Ragger","title":"GM","fed":"AT","born":1988,"fide":"1610856","rap":[2605,100,null]}]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const m=$('#menu'),n=$('#nav');
 m.onclick=()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)};
 n.onclick=e=>{if(e.target.tagName==='A'){n.classList.remove('open');m.setAttribute('aria-expanded',false)}};
-const G={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
-const FEN='6k1/5ppp/8/8/8/8/5PPP/3R2K1';
-let sel=null,done=false;
-function build(){const b=$('#board');b.innerHTML='';let i=0;
-FEN.split('/').forEach((row,r)=>{let f=0;for(const ch of row){if(/\d/.test(ch)){for(let k=0;k<+ch;k++)cell(b,r,f++,'')}else cell(b,r,f++,ch)}})}
-function cell(b,r,f,ch){const s=document.createElement('button');const name='abcdefgh'[f]+(8-r);
-s.className='sq'+((r+f)%2?' d':'');s.dataset.s=name;
-if(ch){const w=ch===ch.toUpperCase();s.innerHTML='<span class="'+(w?'w':'b')+'">'+G[ch.toUpperCase()]+'</span>';s.dataset.p=w?'w':'b'}
-s.setAttribute('aria-label',name+(ch?' '+ch:''));s.onclick=()=>click(s);b.appendChild(s)}
-function msg(t){$('#msg').textContent=t}
-function click(s){if(done)return;
-if(!sel){if(s.dataset.p==='w'){sel=s;s.classList.add('sel');msg('Selected '+s.dataset.s+'. Choose a destination.')}else msg('Select one of your white pieces first.');return}
-const from=sel.dataset.s,to=s.dataset.s;sel.classList.remove('sel');sel=null;
-if(from===to){msg('');return}
-if(from==='d1'&&to==='d8'){done=true;const d8=document.querySelector('[data-s=d8]'),d1=document.querySelector('[data-s=d1]');d8.innerHTML=d1.innerHTML;d1.innerHTML='';msg('Correct. Rd8 is checkmate: the king has no escape because its own pawns block the seventh rank.')}
-else msg(from+' to '+to+' is not the solution. Look for a check the king cannot answer.')}
-$('#hint').onclick=()=>msg('The black king is boxed in by its own pawns. Which of your pieces can reach the back rank?');
-$('#reset').onclick=()=>{done=false;sel=null;build();msg('')};
-build();
+/* ---- CCU Training Centre: Lichess-powered open puzzle practice ---- */
+const TRN={
+ chess:null,puzzle:null,playerColor:'w',selected:null,solutionIndex:0,solved:false,loading:false,
+ monthly:0,monthKey:'',cooldownUntil:0,attempts:0,lastMove:null
+};
+const TRN_PIECES={
+ w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},
+ b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}
+};
+const TRN_HINTS={
+ fork:'Look for a move that attacks two targets at the same time.',
+ pin:'Can one of your opponent’s pieces move without exposing something more valuable?',
+ mate:'Count the king’s escape squares. Look for a forcing check.',
+ endgame:'Look for an active king, passed pawns and tactical king activity.',
+ sacrifice:'Could giving up material create a stronger threat or force a decisive line?',
+ defensiveMove:'First identify your opponent’s threat. Which move neutralises it?',
+ opening:'Look for development, king safety and tactical weaknesses around the centre.'
+};
+function trnMonthKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function trnReadCount(){
+ const key=trnMonthKey();let count=0;
+ try{count=Number(localStorage.getItem('ccu-training-'+key)||0)}catch(e){}
+ TRN.monthKey=key;TRN.monthly=Number.isFinite(count)?Math.max(0,count):0;
+}
+function trnSaveCount(){
+ try{localStorage.setItem('ccu-training-'+TRN.monthKey,String(TRN.monthly))}catch(e){}
+}
+function trnRenderGoal(){
+ const n=TRN.monthly,pct=Math.min(100,n/1000*100);
+ $('#trn-goal-count').textContent=n.toLocaleString()+' / 1,000';
+ $('#trn-goal-caption').textContent=n>=1000?'Monthly goal complete. Brilliant work!':(1000-n).toLocaleString()+' more to reach this month’s 1,000-puzzle goal.';
+ $('#trn-goal-fill').style.width=pct+'%';
+ $('#trn-goal-bar').setAttribute('aria-valuenow',String(Math.min(1000,n)));
+ $('#trn-puzzle-count').textContent='Solved this month: '+n.toLocaleString();
+}
+function trnStatus(message,type){
+ const el=$('#trn-status');el.textContent=message;el.className='trn-status'+(type?' '+type:'');
+}
+function trnUci(move){
+ const promotion=move.length===5?move.charAt(4):'';
+ return move.slice(0,4)+promotion;
+}
+function trnParseUci(uci){
+ const m=/^([a-h][1-8])([a-h][1-8])([qrbn])?$/i.exec(uci||'');
+ return m?{from:m[1],to:m[2],promotion:m[3]||'q'}:null;
+}
+function trnPlayUci(uci){
+ const move=trnParseUci(uci);if(!move)return null;
+ return TRN.chess.move(move);
+}
+function trnRenderBoard(){
+ const root=$('#trn-board');
+ if(!TRN.chess){root.innerHTML='<div class="trn-board-loading">Your puzzle board will appear here.</div>';return}
+ const board=TRN.chess.board(),whiteBottom=TRN.playerColor==='w';
+ const ranks=whiteBottom?[8,7,6,5,4,3,2,1]:[1,2,3,4,5,6,7,8];
+ const files=whiteBottom?['a','b','c','d','e','f','g','h']:['h','g','f','e','d','c','b','a'];
+ const html=[];
+ ranks.forEach(rank=>files.forEach(file=>{
+  const fileIndex=file.charCodeAt(0)-97,piece=board[8-rank][fileIndex],square=file+rank;
+  const dark=(fileIndex+rank)%2===1;
+  const selected=TRN.selected===square;
+  const last=TRN.lastMove&&(TRN.lastMove.from===square||TRN.lastMove.to===square);
+  const glyph=piece?TRN_PIECES[piece.color][piece.type]:'';
+  const pieceName=piece?({k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'}[piece.type]):'empty';
+  html.push('<button type="button" class="trn-square '+(dark?'dark':'light')+(selected?' selected':'')+(last?' last-move':'')+'" data-square="'+square+'" aria-label="'+square+(piece?', '+piece.color+' '+pieceName:'')+'" '+(piece&&piece.color===TRN.playerColor&&!TRN.solved?'draggable="true"':'')+'><span class="trn-piece '+(piece?(piece.color==='w'?'white':'black'):'')+'">'+glyph+'</span></button>');
+ }));
+ root.innerHTML=html.join('');
+}
+function trnSelectSquare(square){
+ if(!TRN.chess||TRN.solved||TRN.loading)return;
+ const piece=TRN.chess.get(square);
+ if(!TRN.selected){
+  if(piece&&piece.color===TRN.playerColor){TRN.selected=square;trnRenderBoard();trnStatus('Piece selected on '+square+'. Choose its destination.');}
+  else trnStatus('Select one of your own pieces first.');
+  return;
+ }
+ if(square===TRN.selected){TRN.selected=null;trnRenderBoard();trnStatus('Selection cleared.');return}
+ if(piece&&piece.color===TRN.playerColor){TRN.selected=square;trnRenderBoard();trnStatus('Piece selected on '+square+'. Choose its destination.');return}
+ const from=TRN.selected;TRN.selected=null;trnTryMove(from,square);
+}
+function trnTryMove(from,to){
+ if(!TRN.chess||TRN.solved||TRN.loading)return;
+ const expected=(TRN.puzzle.solution||[])[TRN.solutionIndex];
+ const promo=expected&&expected.slice(0,4)===from+to&&expected.length===5?expected[4]:'q';
+ const played=TRN.chess.move({from,to,promotion:promo});
+ if(!played){trnRenderBoard();trnStatus('That is not a legal move. Try another square.','error');return}
+ const actual=played.from+played.to+(played.promotion||'');
+ if(actual.toLowerCase()!==(expected||'').toLowerCase()){
+  TRN.chess.undo();TRN.attempts++;trnRenderBoard();trnStatus('Not quite. Look for a more forcing move and try again.','error');return;
+ }
+ TRN.solutionIndex++;TRN.lastMove={from,to};
+ if(TRN.solutionIndex<(TRN.puzzle.solution||[]).length){
+  const reply=trnPlayUci(TRN.puzzle.solution[TRN.solutionIndex]);
+  if(!reply){trnStatus('The puzzle response could not be replayed. Load another puzzle.','error');return}
+  TRN.lastMove={from:reply.from,to:reply.to};TRN.solutionIndex++;
+ }
+ trnRenderBoard();
+ if(TRN.solutionIndex>=(TRN.puzzle.solution||[]).length){
+  TRN.solved=true;TRN.monthly++;trnSaveCount();trnRenderGoal();
+  trnStatus('Correct! Puzzle solved in '+(TRN.attempts+1)+' attempt'+(TRN.attempts===0?'':'s')+'. Great calculation.','success');
+ }else trnStatus('Good move. Keep calculating — there is more to find.','success');
+}
+function trnShowHint(){
+ if(!TRN.puzzle||TRN.solved)return;
+ const theme=(TRN.puzzle.themes||[]).find(t=>TRN_HINTS[t]);
+ const uci=TRN.puzzle.solution&&TRN.puzzle.solution[TRN.solutionIndex];
+ const move=trnParseUci(uci);
+ const source=move&&TRN.chess?TRN.chess.get(move.from):null;
+ const pieceName=source?({k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'}[source.type]):null;
+ const extra=pieceName&&move?' Pay attention to your '+pieceName+' on '+move.from+'.':'';
+ trnStatus((TRN_HINTS[theme]||'Look for checks, captures and threats. Which move forces your opponent to respond?')+extra);
+}
+function trnShowSolution(){
+ if(!TRN.puzzle||!TRN.chess)return;
+ const replay=new Chess(TRN.puzzle.fen),sans=[];
+ (TRN.puzzle.solution||[]).forEach(uci=>{
+  const m=trnParseUci(uci);if(!m)return;
+  const played=replay.move(m);if(played)sans.push(played.san);
+ });
+ trnStatus('Solution: '+sans.map((san,i)=>(i%2===0?Math.floor(i/2)+1+'. ':'')+san).join(' ')+' — '+(sans.length?'follow this forcing sequence.':'No move line available.'));
+}
+function trnSetPuzzle(data){
+ if(!data||!data.puzzle||!data.puzzle.fen||!Array.isArray(data.puzzle.solution)||!data.puzzle.solution.length)throw new Error('Lichess returned a puzzle without a playable position.');
+ const game=new Chess(data.puzzle.fen);
+ if(game.game_over())throw new Error('This puzzle position is already over. Please request another.');
+ TRN.chess=game;TRN.puzzle=data.puzzle;TRN.playerColor=game.turn();TRN.selected=null;TRN.solutionIndex=0;TRN.solved=false;TRN.attempts=0;TRN.lastMove=null;
+ $('#trn-rating').textContent='Puzzle rating · '+Number(data.puzzle.rating||1500).toLocaleString();
+ $('#trn-themes').textContent=(data.puzzle.themes||[]).slice(0,3).map(t=>t.replace(/([A-Z])/g,' $1')).join(' · ');
+ trnRenderBoard();trnStatus('Your move. Find the best continuation.');
+}
+async function trnLoadPuzzle(){
+ if(TRN.loading)return;
+ if(Date.now()<TRN.cooldownUntil){const seconds=Math.ceil((TRN.cooldownUntil-Date.now())/1000);trnStatus('Lichess asked us to pause requests. Try again in '+seconds+' seconds.');return}
+ if(typeof Chess!=='function'){trnStatus('The chess rules library did not load. Check your connection and refresh the page.','error');return}
+ TRN.loading=true;$('#trn-next').disabled=true;$('#trn-next').textContent='Loading…';$('#trn-hint').disabled=true;$('#trn-solution').disabled=true;
+ trnStatus('Fetching a fresh CCU practice position…');
+ try{
+  const theme=$('#trn-theme').value,difficulty=$('#trn-difficulty').value,params=new URLSearchParams({difficulty});
+  if(theme)params.set('angle',theme);
+  const response=await fetch('https://lichess.org/api/puzzle/next?'+params.toString(),{headers:{Accept:'application/json'}});
+  if(response.status===429){TRN.cooldownUntil=Date.now()+60000;throw new Error('Lichess is rate-limiting puzzle requests. Please wait one minute before trying again.')}
+  if(response.status===401||response.status===403)throw new Error('Lichess did not allow an anonymous puzzle request. Use the “More training on Lichess” link for now.');
+  if(!response.ok)throw new Error('Puzzle service returned HTTP '+response.status+'. Please try again.');
+  const data=await response.json();trnSetPuzzle(data);
+ }catch(error){
+  TRN.chess=null;TRN.puzzle=null;$('#trn-board').innerHTML='<div class="trn-board-loading">Puzzle unavailable right now.</div>';
+  trnStatus((error&&error.message)||'Could not load a puzzle. Please try again.','error');
+ }finally{
+  TRN.loading=false;$('#trn-next').disabled=false;$('#trn-next').textContent='Next puzzle';
+  $('#trn-hint').disabled=!TRN.puzzle||TRN.solved;$('#trn-solution').disabled=!TRN.puzzle;
+ }
+}
+$('#trn-board').addEventListener('click',e=>{
+ const square=e.target.closest('[data-square]');if(square)trnSelectSquare(square.dataset.square);
+});
+$('#trn-board').addEventListener('dragstart',e=>{
+ const square=e.target.closest('[data-square]');
+ if(!square||!square.draggable){e.preventDefault();return}
+ TRN.selected=square.dataset.square;e.dataTransfer.setData('text/plain',TRN.selected);e.dataTransfer.effectAllowed='move';
+});
+$('#trn-board').addEventListener('dragover',e=>{if(e.target.closest('[data-square]'))e.preventDefault()});
+$('#trn-board').addEventListener('drop',e=>{
+ const square=e.target.closest('[data-square]');if(!square)return;
+ e.preventDefault();const from=e.dataTransfer.getData('text/plain');TRN.selected=null;if(from)trnTryMove(from,square.dataset.square);
+});
+$('#trn-hint').onclick=trnShowHint;
+$('#trn-solution').onclick=trnShowSolution;
+$('#trn-next').onclick=trnLoadPuzzle;
+$('#trn-theme').onchange=trnLoadPuzzle;
+$('#trn-difficulty').onchange=trnLoadPuzzle;
+trnReadCount();trnRenderGoal();trnLoadPuzzle();
+
 const root=document.documentElement,tb=$('#theme');
 function setTheme(t){root.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';tb.setAttribute('aria-label','Switch to '+(t==='dark'?'light':'dark')+' theme');try{localStorage.setItem('ccu-theme',t)}catch(e){}}
 let st=null;try{st=localStorage.getItem('ccu-theme')}catch(e){}
