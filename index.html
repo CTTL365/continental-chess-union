@@ -703,7 +703,7 @@ async function trnLoadPuzzle(){
    return;
   }
   const row=candidates[Math.floor(Math.random()*candidates.length)];
-  const [id,fen,moveText,rating,themes]=row,moves=String(moveText||'').trim().split(/\\s+/).filter(Boolean);
+  const [id,fen,moveText,rating,themes]=row,moves=String(moveText||'').trim().split(/\s+/).filter(Boolean);
   if(moves.length<2)throw new Error('A puzzle in this file has an incomplete move line.');
   const position=new Chess(fen),first=trnParseUci(moves[0]);
   if(!first||!position.move(first))throw new Error('Could not prepare the starting position for puzzle '+id+'.');
