@@ -15,6 +15,8 @@ from psycopg2.pool import ThreadedConnectionPool
 
 load_dotenv()
 
+POSITION_INDEX_MAX_PLIES = int(os.environ.get("CCU_POSITION_INDEX_MAX_PLIES", "60"))
+
 
 def signed_64(value: int) -> int:
     """Convert an unsigned Polyglot hash to PostgreSQL's signed BIGINT range."""
@@ -203,7 +205,10 @@ def lookup_position(
     return {
         "moves": moves,
         "games": games,
-        "position_index": {"max_full_moves": 30, "max_plies": 60},
+        "position_index": {
+            "max_full_moves": POSITION_INDEX_MAX_PLIES // 2,
+            "max_plies": POSITION_INDEX_MAX_PLIES,
+        },
     }
 
 
