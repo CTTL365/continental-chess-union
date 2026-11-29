@@ -45,6 +45,104 @@ def export_pgn(game: chess.pgn.Game) -> str:
     return game.accept(exporter)
 
 
+_POLYGLOT_RANDOM = chess.polyglot.POLYGLOT_RANDOM_ARRAY
+
+
+def _polyglot_piece_key(piece: chess.Piece | None, square: chess.Square) -> int:
+    if piece is None:
+        return 0
+    piece_index = (piece.piece_type - 1) * 2 + int(piece.color)
+    return _POLYGLOT_RANDOM[64 * piece_index + square]
+
+
+def _polyglot_state_key(board: chess.Board) -> int:
+    value = 0
+    if board.has_kingside_castling_rights(chess.WHITE):
+        value ^= _POLYGLOT_RANDOM[768]
+    if board.has_queenside_castling_rights(chess.WHITE):
+        value ^= _POLYGLOT_RANDOM[769]
+    if board.has_kingside_castling_rights(chess.BLACK):
+        value ^= _POLYGLOT_RANDOM[770]
+    if board.has_queenside_castling_rights(chess.BLACK):
+        value ^= _POLYGLOT_RANDOM[771]
+
+    if board.ep_square is not None:
+        if board.turn == chess.WHITE:
+            ep_mask = chess.shift_down(chess.BB_SQUARES[board.ep_square])
+        else:
+            ep_mask = chess.shift_up(chess.BB_SQUARES[board.ep_square])
+        ep_mask = chess.shift_left(ep_mask) | chess.shift_right(ep_mask)
+        if ep_mask & board.pawns & board.occupied_co[board.turn]:
+            value ^= _POLYGLOT_RANDOM[772 + chess.square_file(board.ep_square)]
+
+    if board.turn == chess.WHITE:
+        value ^= _POLYGLOT_RANDOM[780]
+    return value
+
+
+def push_with_polyglot_hash(
+    board: chess.Board,
+    move: chess.Move,
+    current_hash: int,
+) -> int:
+    """Push one move and update its Polyglot hash incrementally.
+
+    Rare or non-standard moves fall back to python-chess's reference hasher.
+    """
+    if (
+        move == chess.Move.null()
+        or board.chess960
+        or type(board) is not chess.Board
+        or move.drop is not None
+    ):
+        board.push(move)
+        return chess.polyglot.zobrist_hash(board)
+
+    value = current_hash ^ _polyglot_state_key(board)
+    moving_piece = board.piece_at(move.from_square)
+    if moving_piece is None:
+        board.push(move)
+        return chess.polyglot.zobrist_hash(board)
+
+    value ^= _polyglot_piece_key(moving_piece, move.from_square)
+
+    if board.is_en_passant(move):
+        capture_square = (
+            move.to_square - 8
+            if board.turn == chess.WHITE
+            else move.to_square + 8
+        )
+    else:
+        capture_square = move.to_square
+
+    captured_piece = board.piece_at(capture_square)
+    if captured_piece is not None:
+        value ^= _polyglot_piece_key(captured_piece, capture_square)
+
+    if board.is_castling(move):
+        rank = chess.square_rank(move.from_square)
+        if board.is_kingside_castling(move):
+            rook_from = chess.square(7, rank)
+            rook_to = chess.square(5, rank)
+        else:
+            rook_from = chess.square(0, rank)
+            rook_to = chess.square(3, rank)
+        rook = board.piece_at(rook_from)
+        if rook is None:
+            board.push(move)
+            return chess.polyglot.zobrist_hash(board)
+        value ^= _polyglot_piece_key(rook, rook_from)
+        value ^= _polyglot_piece_key(rook, rook_to)
+
+    promoted_type = move.promotion or moving_piece.piece_type
+    promoted_piece = chess.Piece(promoted_type, board.turn)
+    value ^= _polyglot_piece_key(promoted_piece, move.to_square)
+
+    board.push(move)
+    value ^= _polyglot_state_key(board)
+    return value
+
+
 def flush(
     cur: Any,
     positions: list[tuple[int, int, int]],
@@ -103,8 +201,9 @@ def flush(
 def ingest_file(
     file_path: Path,
     database_url: str,
-    batch_size: int = 200,
-    opening_depth: int = 30,
+    batch_size: int = 2000,
+    position_depth: int = 60,
+    opening_depth: int = 60,
 ) -> tuple[int, int]:
     imported = 0
     duplicates = 0
@@ -169,36 +268,40 @@ def ingest_file(
                     pending_games += 1
 
                     board = game.board()
-                    pending_positions.append(
-                        (signed_64(chess.polyglot.zobrist_hash(board)), game_id, 0)
-                    )
+                    current_hash = chess.polyglot.zobrist_hash(board)
+                    pending_positions.append((signed_64(current_hash), game_id, 0))
 
                     seen_transitions: set[tuple[int, str]] = set()
+                    index_depth = max(position_depth, opening_depth)
                     for ply, move in enumerate(game.mainline_moves(), start=1):
-                        parent_hash = signed_64(chess.polyglot.zobrist_hash(board))
-                        move_san = board.san(move)
-                        move_uci = move.uci()
-                        board.push(move)
-                        next_hash = signed_64(chess.polyglot.zobrist_hash(board))
-                        pending_positions.append((next_hash, game_id, ply))
+                        if ply > index_depth:
+                            break
 
-                        transition = (parent_hash, move_uci)
-                        if (
-                            ply <= opening_depth
-                            and result in VALID_RESULTS
-                            and transition not in seen_transitions
-                        ):
-                            seen_transitions.add(transition)
-                            pending_openings.append(
-                                (
-                                    parent_hash, move_uci, move_san, next_hash,
-                                    int(result == "1-0"),
-                                    int(result == "1/2-1/2"),
-                                    int(result == "0-1"),
-                                    average_elo or 0,
-                                    int(average_elo is not None),
+                        parent_hash = current_hash
+                        if ply <= opening_depth:
+                            move_san = board.san(move)
+                            move_uci = move.uci()
+
+                        current_hash = push_with_polyglot_hash(board, move, current_hash)
+                        next_hash = signed_64(current_hash)
+
+                        if ply <= position_depth:
+                            pending_positions.append((next_hash, game_id, ply))
+
+                        if ply <= opening_depth and result in VALID_RESULTS:
+                            transition = (signed_64(parent_hash), move_uci)
+                            if transition not in seen_transitions:
+                                seen_transitions.add(transition)
+                                pending_openings.append(
+                                    (
+                                        signed_64(parent_hash), move_uci, move_san, next_hash,
+                                        int(result == "1-0"),
+                                        int(result == "1/2-1/2"),
+                                        int(result == "0-1"),
+                                        average_elo or 0,
+                                        int(average_elo is not None),
+                                    )
                                 )
-                            )
 
                     if pending_games >= batch_size:
                         flush(cur, pending_positions, pending_openings)
@@ -217,12 +320,16 @@ def main() -> None:
     )
     parser.add_argument("pgn_file", type=Path, help="Path to a .pgn file")
     parser.add_argument(
-        "--batch-size", type=int, default=200,
-        help="Number of newly inserted games per database transaction (default: 200)",
+        "--batch-size", type=int, default=2000,
+        help="Number of newly inserted games per database transaction (default: 2000)",
     )
     parser.add_argument(
-        "--opening-depth", type=int, default=30,
-        help="Maximum ply used to build opening statistics (default: 30)",
+        "--position-depth", type=int, default=60,
+        help="Maximum half-move indexed for position searches (default: 60 = 30 full moves)",
+    )
+    parser.add_argument(
+        "--opening-depth", type=int, default=60,
+        help="Maximum half-move used for opening statistics (default: 60 = 30 full moves)",
     )
     args = parser.parse_args()
 
@@ -231,13 +338,14 @@ def main() -> None:
         parser.error("Set DATABASE_URL in the environment before running ingestion.")
     if not args.pgn_file.is_file():
         parser.error(f"PGN file does not exist: {args.pgn_file}")
-    if args.batch_size < 1 or args.opening_depth < 1:
-        parser.error("--batch-size and --opening-depth must be positive.")
+    if args.batch_size < 1 or args.position_depth < 0 or args.opening_depth < 0:
+        parser.error("--batch-size must be positive and index depths cannot be negative.")
 
     imported, duplicates = ingest_file(
         args.pgn_file,
         database_url,
         batch_size=args.batch_size,
+        position_depth=args.position_depth,
         opening_depth=args.opening_depth,
     )
     print(f"Imported {imported:,} new games; skipped {duplicates:,} exact PGN duplicates.")
