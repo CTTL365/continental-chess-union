@@ -64,6 +64,19 @@ def flush(
         positions.clear()
 
     if openings:
+        # A single multi-row INSERT cannot update the same ON CONFLICT key twice.
+        # Aggregate each transition across this transaction before sending it to PostgreSQL.
+        totals: dict[tuple[int, str], list[Any]] = {}
+        for row in openings:
+            key = (row[0], row[1])
+            if key not in totals:
+                totals[key] = list(row)
+            else:
+                acc = totals[key]
+                for index in range(4, 9):
+                    acc[index] += row[index]
+
+        aggregated = list(totals.values())
         execute_values(
             cur,
             """
@@ -81,7 +94,7 @@ def flush(
                 elo_sum = opening_stats.elo_sum + EXCLUDED.elo_sum,
                 elo_count = opening_stats.elo_count + EXCLUDED.elo_count
             """,
-            openings,
+            aggregated,
             page_size=2000,
         )
         openings.clear()
