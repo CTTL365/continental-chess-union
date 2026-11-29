@@ -231,7 +231,7 @@
     setStatus('Reading ' + file.name + ' locally…');
     try {
       const raw = await file.text();
-      if (loadGames(raw, 'Loaded ' + games.length.toLocaleString() + ' games from ' + file.name + '. The file is saved in this browser only.')) {
+      if (loadGames(raw, 'Imported ' + games.length.toLocaleString() + ' games. The PGN file is saved in this browser only.')) {
         const saved = await saveLocalPgn(raw);
         if (!saved) setStatus('Loaded ' + games.length.toLocaleString() + ' games for this session. Browser storage is unavailable, so import the file again next time.', 'success');
       }
