@@ -54,15 +54,16 @@ python ingest.py path/to/collection.pgn
 
 The importer:
 - Stores the PGN and core searchable headers.
-- Saves the initial position and each main-line position.
-- Builds opening statistics for the first 30 plies by default.
+- Saves the initial position and each distinct main-line position through the first 30 full moves (60 plies).
+- Builds opening statistics through the first 30 full moves (60 plies) by default.
+- Stores complete PGNs and core headers, including source attribution, regardless of position-index depth.
 - Skips exact repeated PGN records using a SHA-256 digest.
 - Does not treat a repeated external \`GameId\` tag by itself as a duplicate.
 
 To change batch size or opening depth:
 
 \`\`\`bash
-python ingest.py path/to/collection.pgn --batch-size 500 --opening-depth 40
+python ingest.py path/to/collection.pgn --batch-size 2000 --position-depth 60 --opening-depth 60
 \`\`\`
 
 ## 4. API endpoints
@@ -94,7 +95,9 @@ The backend is intentionally not wired into the live website yet: the API host U
 ## Technical notes
 
 - Position keys use Polyglot Zobrist hashes, stored as signed PostgreSQL BIGINT values.
+- The default position/opening horizon is 60 plies (30 full moves). Position searches beyond that horizon are not guaranteed to return the game; full PGN notation remains available through game search and retrieval.
+- The position table stores each distinct position once per game, recording its earliest main-line ply, to avoid storing repeated occurrences in the same game.
 - Position lookups are based on exact board state (including side to move, castling rights and en-passant state as encoded by Polyglot).
-- Position rows cover the PGN main line. Side variations are preserved in the saved PGN text but are not indexed.
+- Position rows cover the PGN main line only through ply 60 (30 full moves). Full game moves, comments and side variations are preserved in the saved PGN text. A position after the indexed horizon is not guaranteed to be found by position search.
 - Opening statistics are aggregated from decisive and drawn games only. Unfinished games remain searchable but do not affect win/draw/loss statistics.
 - Re-running an import skips exact serialized PGN matches. It does not infer duplicates from names, dates or third-party IDs.
