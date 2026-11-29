@@ -1,0 +1,45 @@
+/* ---- CCU local PGN database ---- */
+.ccu-db-panel{padding:0 0 58px;margin:0 0 58px;border-bottom:3px solid var(--ink)}
+.ccu-db-panel h2,.ccu-db-analysis h2{margin-bottom:12px}
+.ccu-db-import{padding:18px 20px;border:1px solid var(--line);background:var(--bg2);margin:26px 0}
+.ccu-db-file-label{display:flex;flex-direction:column;gap:8px;font:700 13px Montserrat,sans-serif;min-width:0}
+.ccu-db-file-label input{font:500 14px Montserrat,sans-serif;max-width:100%;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ccu-db-import-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ccu-db-status{font:500 13px/1.55 Montserrat,sans-serif;color:var(--mute);margin:12px 0 0;overflow-wrap:anywhere}
+.ccu-db-status.success{color:#287444}.ccu-db-status.error{color:var(--red)}
+.ccu-db-privacy{font-size:13px;color:var(--mute);margin:9px 0 0}
+.ccu-db-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink);border-bottom:1px solid var(--line);margin:24px 0}
+.ccu-db-summary>div{padding:14px 12px 14px 0;border-right:1px solid var(--line);margin-right:12px;min-width:0}
+.ccu-db-summary>div:last-child{border:0;margin:0}
+.ccu-db-summary b{display:block;font:800 clamp(24px,4vw,36px)/1.1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.ccu-db-summary span{display:block;color:var(--mute);font:600 12px Montserrat,sans-serif;margin-top:5px}
+.ccu-db-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 14px}
+.ccu-db-filters label{display:flex;flex-direction:column;gap:7px;font:700 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);min-width:0}
+.ccu-db-filters input,.ccu-db-filters select{width:100%;min-width:0;min-height:44px;padding:9px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Montserrat,sans-serif;text-transform:none;letter-spacing:normal}
+.ccu-db-results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 8px}
+.ccu-db-results-head b{font:800 13px Montserrat,sans-serif}
+.ccu-db-table-wrap{width:100%;overflow-x:auto;border-top:3px solid var(--ink)}
+.ccu-db-table{min-width:860px;font:500 13px Montserrat,sans-serif}
+.ccu-db-table th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.ccu-db-table td{vertical-align:middle}
+.ccu-db-table td small{display:block;color:var(--mute);font:500 11px Montserrat,sans-serif;margin-top:3px}
+.ccu-db-result{font-weight:800;white-space:nowrap}
+.ccu-db-open{background:none;border:1px solid var(--line);color:var(--ink);min-height:34px;padding:5px 12px;font:700 12px Montserrat,sans-serif;cursor:pointer}
+.ccu-db-open:hover{border-color:var(--red);color:var(--red)}
+.ccu-db-empty{padding:18px!important;color:var(--mute);font:500 13px/1.6 Montserrat,sans-serif}
+.ccu-db-more{margin-top:14px}
+.ccu-db-analysis{padding:4px 0 0;scroll-margin-top:95px}
+.ccu-db-analysis>.sub{margin-bottom:24px}
+.ccu-db-selected{border-top:3px solid var(--ink);padding-top:20px}
+.ccu-db-game-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.ccu-db-game-head h3{font:800 clamp(20px,3vw,28px)/1.2 Montserrat,sans-serif;margin:6px 0}
+.ccu-db-game-head p{margin:0 0 5px;color:var(--mute)}
+.ccu-db-game-head small{color:var(--mute);font:600 12px Montserrat,sans-serif}
+.ccu-db-kicker{font:800 10px Montserrat,sans-serif;letter-spacing:.12em;color:var(--red)}
+.ccu-db-score{font:800 24px Montserrat,sans-serif;white-space:nowrap}
+.ccu-db-game-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}
+.ccu-db-moves{border-top:1px solid var(--line);padding-top:14px}
+.ccu-db-moves>b{font:800 12px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.ccu-db-moves pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:460px;overflow:auto;padding:16px;background:var(--bg2);border:1px solid var(--line);font:500 14px/1.8 "Source Serif 4",Georgia,serif;color:var(--ink)}
+@media(max-width:800px){.ccu-db-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ccu-db-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.ccu-db-summary>div:nth-child(2){border-right:0;margin-right:0}.ccu-db-summary>div:nth-child(3){border-top:1px solid var(--line)}.ccu-db-filters{grid-template-columns:1fr}.ccu-db-game-head{gap:10px}.ccu-db-score{font-size:20px}.ccu-db-import-row{align-items:stretch}.ccu-db-import-row>*{width:100%}}
