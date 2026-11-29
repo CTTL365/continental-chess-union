@@ -4,8 +4,8 @@ The website and API are separate services. Once the backend is deployed, set its
 
 ## Search games
 
-\`\`\`js
-const API = window.CCU_GAME_API_BASE.replace(/\\/$/, "");
+~~~js
+const API = window.CCU_GAME_API_BASE.replace(/\/$/, "");
 
 async function searchGames({ player, eco, year, event, limit = 50, offset = 0 } = {}) {
   const params = new URLSearchParams();
@@ -20,27 +20,27 @@ async function searchGames({ player, eco, year, event, limit = 50, offset = 0 } 
   if (!response.ok) throw new Error("Game search failed: " + response.status);
   return response.json();
 }
-\`\`\`
+~~~
 
 ## Load a game
 
-\`\`\`js
+~~~js
 async function getGame(gameId) {
   const response = await fetch(API + "/api/games/" + encodeURIComponent(gameId));
   if (!response.ok) throw new Error("Could not load game: " + response.status);
   return response.json(); // Includes pgn_text
 }
-\`\`\`
+~~~
 
 ## Query a position
 
-\`\`\`js
+~~~js
 async function getPosition(fen) {
   const params = new URLSearchParams({ fen });
   const response = await fetch(API + "/api/position?" + params.toString());
   if (!response.ok) throw new Error("Position lookup failed: " + response.status);
   return response.json(); // { moves, games }
 }
-\`\`\`
+~~~
 
 The browser must send requests from an origin listed in **CCU_CORS_ORIGINS**. The API only exposes read endpoints; ingest PGN files on the backend host or a trusted local machine, never through a public browser endpoint.
