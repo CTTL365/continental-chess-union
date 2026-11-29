@@ -39,7 +39,7 @@ async function getPosition(fen) {
   const params = new URLSearchParams({ fen });
   const response = await fetch(API + "/api/position?" + params.toString());
   if (!response.ok) throw new Error("Position lookup failed: " + response.status);
-  return response.json(); // { moves, games }
+  return response.json(); // { moves, games, position_index: { max_full_moves: 30, max_plies: 60 } }
 }
 ~~~
 
