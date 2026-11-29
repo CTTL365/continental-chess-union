@@ -75,7 +75,7 @@ python ingest.py path/to/collection.pgn --batch-size 2000 --position-depth 60 --
 
 Search parameters can be combined. Results are paginated with \`limit\` (max 100) and \`offset\`.
 
-## 5. Deploy separately from Cloudflare
+## 5. Deploy separately from Cloudflare\n\nFor the prepared Render Blueprint, hosting estimate, and import procedure, see [RENDER-DEPLOYMENT.md](RENDER-DEPLOYMENT.md).\n
 
 Deploy this \`backend/\` directory to a Python-capable host that can reach your PostgreSQL database. Configure:
 
