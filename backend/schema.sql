@@ -35,17 +35,15 @@ CREATE INDEX IF NOT EXISTS idx_games_played_year
 CREATE INDEX IF NOT EXISTS idx_games_played_date
     ON games (played_date DESC);
 
--- A row exists for every position in each game's main line.
+-- Positions are indexed only through ply 60 (the first 30 full moves).
+-- A row exists once per game and distinct position; ply is the earliest occurrence.
 -- Ply 0 is the initial position, which is important for opening searches.
 CREATE TABLE IF NOT EXISTS game_positions (
     zobrist_hash BIGINT NOT NULL,
     game_id BIGINT NOT NULL REFERENCES games(id) ON DELETE CASCADE,
     ply SMALLINT NOT NULL,
-    PRIMARY KEY (zobrist_hash, game_id, ply)
+    PRIMARY KEY (zobrist_hash, game_id)
 );
-
-CREATE INDEX IF NOT EXISTS idx_game_positions_game
-    ON game_positions (game_id);
 
 CREATE TABLE IF NOT EXISTS opening_stats (
     parent_zobrist BIGINT NOT NULL,
@@ -59,6 +57,3 @@ CREATE TABLE IF NOT EXISTS opening_stats (
     elo_count INT NOT NULL DEFAULT 0,
     PRIMARY KEY (parent_zobrist, move_uci)
 );
-
-CREATE INDEX IF NOT EXISTS idx_opening_stats_parent
-    ON opening_stats (parent_zobrist);
