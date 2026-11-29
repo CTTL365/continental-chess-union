@@ -61,7 +61,7 @@ For public visitors to reach the API, the laptop must stay awake and connected. 
 
 ## Licence gate
 
-Do not publish the Gigabase until the publisher confirms that the complete OTB Complete release, including the historical/independent components, may be shared as part of CCU's free, genuinely non-commercial database under the stated CC BY-NC 4.0 terms. Preserve each game's original source tags. The presence of a source tag is not itself proof of redistribution permission.
+The publisher's current Sources page labels Lumbra's Gigabase **CC BY-NC-SA 4.0** and lists `LumbrasGigaBase` as games from existing databases whose origin cannot be clarified; it also lists sources with restrictions or uncertain availability. Do not publish the OTB Complete file to CCU until the publisher confirms in writing that this exact release and its included upstream components may be redistributed in CCU's free, genuinely non-commercial database under the stated license. If permission is confirmed, include attribution and the CC BY-NC-SA 4.0 license, describe changes, preserve every original source tag, and exclude any component not covered by that permission. Licensing contact listed by the publisher: business@lumbrasgigabase.com. A source tag is provenance metadata, not by itself proof of redistribution permission.
 
 ## Current state
 
