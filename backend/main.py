@@ -109,7 +109,7 @@ def search_games(
     params: list[Any] = []
 
     if player:
-        conditions.append("(white ILIKE %s OR black ILIKE %s)")
+        conditions.append("(lower(white) LIKE lower(%s) OR lower(black) LIKE lower(%s))")
         pattern = f"%{player.strip()}%"
         params.extend([pattern, pattern])
     if eco:
@@ -119,7 +119,7 @@ def search_games(
         conditions.append("played_year = %s")
         params.append(year)
     if event:
-        conditions.append("(COALESCE(event, '') ILIKE %s OR COALESCE(site, '') ILIKE %s)")
+        conditions.append("(lower(COALESCE(event, '')) LIKE lower(%s) OR lower(COALESCE(site, '')) LIKE lower(%s))")
         pattern = f"%{event.strip()}%"
         params.extend([pattern, pattern])
 
