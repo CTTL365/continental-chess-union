@@ -368,13 +368,61 @@ footer .wrap>div{min-width:0}
 @media(max-width:600px){.trn-wrap{gap:20px}.trn-card{padding:14px}.trn-card-head h3{font-size:19px}.trn-goal-copy{align-items:flex-start;flex-direction:column;gap:4px}.trn-goal-copy p{text-align:left}.trn-embed iframe{height:480px}.trn-controls{grid-template-columns:minmax(0,1fr)}.trn-actions .btn{flex:1 1 auto;justify-content:center}.trn-square{font-size:clamp(22px,9vw,38px)}}
 
 </style><style>.ccu-db-future{margin-top:54px;padding:22px 0 0;border-top:3px solid var(--ink);scroll-margin-top:100px}.ccu-db-future h3{font:800 22px Montserrat,sans-serif;margin:12px 0 8px}.ccu-db-future p{max-width:680px;color:var(--mute);margin:0}
-</style><link rel="stylesheet" href="./data/ccu-database.css"></head><body>
+</style><link rel="stylesheet" href="./data/ccu-database.css"><style>
+/* Server-backed CCU Game Database. Kept separate from the browser-local PGN Viewer. */
+.ccu-game-db{margin-top:54px;padding:28px 0 0;border-top:3px solid var(--ink);scroll-margin-top:100px}
+.cgdb-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.7fr);gap:32px;align-items:start}
+.cgdb-heading h2{margin:0 0 12px}
+.cgdb-heading .sub{margin:0 0 26px}
+.cgdb-connection{padding:14px 16px;border:1px solid var(--line);background:var(--bg2)}
+.cgdb-badge{display:inline-flex;align-items:center;gap:8px;font:700 11px Montserrat,sans-serif;letter-spacing:.07em}
+.cgdb-badge:before{content:"";width:8px;height:8px;border-radius:50%;background:#a39d97}
+.cgdb-badge[data-state="online"]:before{background:#26965d}
+.cgdb-badge[data-state="offline"]:before{background:var(--red)}
+.cgdb-connection p{margin:8px 0 0;font-size:14px;color:var(--mute);line-height:1.45}
+.cgdb-connection p[data-state="error"]{color:var(--red)}
+.cgdb-connection p[data-state="success"]{color:var(--mute)}
+.cgdb-filter-form{padding:20px 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cgdb-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cgdb-filters label{display:flex;flex-direction:column;gap:7px;font:700 12px Montserrat,sans-serif;color:var(--mute)}
+.cgdb-filters input{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);font:500 14px Montserrat,sans-serif}
+.cgdb-filters input:focus{outline:2px solid var(--red);outline-offset:1px}
+.cgdb-filter-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cgdb-results-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:22px 0 12px;font:600 13px Montserrat,sans-serif}
+.cgdb-results-head>div{display:flex;flex-direction:column;gap:4px}
+.cgdb-results-head strong{font-size:16px}
+.cgdb-results-head span{font-size:12px;color:var(--mute);font-weight:500}
+.cgdb-table-wrap{width:100%;overflow-x:auto;border-top:2px solid var(--ink)}
+.cgdb-table{min-width:780px;font-size:13px}
+.cgdb-table th{font-size:11px;white-space:nowrap}
+.cgdb-table td{vertical-align:middle}
+.cgdb-table td small{display:block;color:var(--mute);font:500 11px Montserrat,sans-serif;margin-top:3px}
+.cgdb-score{font-weight:800;white-space:nowrap}
+.cgdb-view{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;font:700 11px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+.cgdb-view:hover{border-color:var(--red);color:var(--red)}
+.cgdb-empty{padding:20px!important;text-align:center!important;color:var(--mute)!important;font-size:14px!important}
+.cgdb-pagination{display:flex;justify-content:center;padding:18px 0}
+.cgdb-selected{margin-top:18px;padding:22px 0 0;border-top:2px solid var(--ink);scroll-margin-top:100px}
+.cgdb-game-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.cgdb-game-head h3{font:800 22px Montserrat,sans-serif;margin:8px 0}
+.cgdb-game-head p{margin:0 0 4px}
+.cgdb-game-head small{color:var(--mute);font:500 12px Montserrat,sans-serif;line-height:1.6}
+.cgdb-kicker{font:700 11px Montserrat,sans-serif;letter-spacing:.08em;color:var(--red)}
+.cgdb-game-score{font:800 20px Montserrat,sans-serif;white-space:nowrap}
+.cgdb-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.cgdb-notation{margin-top:14px}
+.cgdb-notation>b{font:700 13px Montserrat,sans-serif}
+.cgdb-notation pre{max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(max-width:900px){.cgdb-heading{grid-template-columns:1fr}.cgdb-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cgdb-filters{grid-template-columns:1fr}.cgdb-game-head{flex-direction:column}.cgdb-results-head{align-items:flex-start}}
+</style>
+</head><body>
 <a class="skip" href="#top">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top" aria-label="Continental Chess Union home"><img src="data:image/png;base64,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" alt=""><span>Continental<br>Chess Union</span></a>
 
 <nav id="nav" aria-label="Main"><ul>
-<li><a href="#rankings" title="CCU club member rankings">Club Rankings</a></li><li><a href="#world" title="FIDE world Top 100">FIDE Rankings</a></li><li><a href="#broadcast">Broadcasts</a></li><li><a href="#training">Training</a></li><li class="more"><button type="button" id="more" aria-expanded="false" aria-controls="moremenu">More</button><ul id="moremenu"><li><a href="#database">CCU Game Database<small>soon</small></a></li><li><a href="#pgn-viewer">PGN Viewer</a></li><li><a href="#openings">Opening Explorer<small>soon</small></a></li><li><a href="#analysis">Analysis</a></li></ul></li><li class="mo"><a href="https://www.chess.com/club/continental-chess-union" target="_blank" rel="noopener">Join CCU</a></li></ul></nav><div class="acts"><button id="theme" type="button" class="tbtn">Dark</button><a class="btn p jn" href="https://www.chess.com/club/continental-chess-union" target="_blank" rel="noopener">Join CCU</a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+<li><a href="#rankings" title="CCU club member rankings">Club Rankings</a></li><li><a href="#world" title="FIDE world Top 100">FIDE Rankings</a></li><li><a href="#broadcast">Broadcasts</a></li><li><a href="#training">Training</a></li><li class="more"><button type="button" id="more" aria-expanded="false" aria-controls="moremenu">More</button><ul id="moremenu"><li><a href="#database">CCU Game Database</a></li><li><a href="#pgn-viewer">PGN Viewer</a></li><li><a href="#openings">Opening Explorer<small>soon</small></a></li><li><a href="#analysis">Analysis</a></li></ul></li><li class="mo"><a href="https://www.chess.com/club/continental-chess-union" target="_blank" rel="noopener">Join CCU</a></li></ul></nav><div class="acts"><button id="theme" type="button" class="tbtn">Dark</button><a class="btn p jn" href="https://www.chess.com/club/continental-chess-union" target="_blank" rel="noopener">Join CCU</a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
 </div></header>
 <main id="top">
 <div class="hero"><div class="wrap">
@@ -523,10 +571,42 @@ footer .wrap>div{min-width:0}
   <p class="sub">Select a game from the database to review its notation, download its PGN or open it on Lichess for a full analysis board.</p>
   <div id="ccu-db-selected" class="ccu-db-selected"><p class="ccu-db-empty">Choose a game from the results to see its moves and analysis options.</p></div>
  </div>
- <div class="ccu-db-future" id="database">
-  <span class="tag">PLANNED FEATURE</span>
-  <h3>CCU Game Database</h3>
-  <p>A separate searchable collection of chess games, with filters for players, tournaments, dates and openings. Game sources will be added when they are suitable for public use.</p>
+ <div class="ccu-game-db" id="database" aria-labelledby="cgdb-title">
+  <div class="cgdb-heading">
+   <div>
+    <span class="tag">CCU GAME DATABASE</span>
+    <h2 id="cgdb-title">Search the game collection.</h2>
+    <p class="sub">Search the separate CCU collection by player, event, year or ECO opening code. Select a result to view and download its complete PGN.</p>
+   </div>
+   <div class="cgdb-connection">
+    <span id="cgdb-badge" class="cgdb-badge" data-state="offline">CONNECTING</span>
+    <p id="cgdb-status" data-state="info" role="status" aria-live="polite">Connecting to the CCU Game Database API…</p>
+   </div>
+  </div>
+  <form id="cgdb-form" class="cgdb-filter-form">
+   <div class="cgdb-filters">
+    <label>Player<input id="cgdb-player" type="search" maxlength="160" placeholder="White or Black player"></label>
+    <label>Tournament / event<input id="cgdb-event" type="search" maxlength="200" placeholder="Event or location"></label>
+    <label>Year<input id="cgdb-year" type="number" min="1800" max="2100" inputmode="numeric" placeholder="e.g. 2026"></label>
+    <label>ECO opening<input id="cgdb-eco" type="text" maxlength="3" pattern="[A-Ea-e][0-9]{2}" placeholder="e.g. B90"></label>
+   </div>
+   <div class="cgdb-filter-actions">
+    <button type="submit" id="cgdb-search" class="lbc-action primary">Search games</button>
+    <button type="button" id="cgdb-clear" class="lbc-action">Clear filters</button>
+   </div>
+  </form>
+  <div class="cgdb-results-head">
+   <div><strong id="cgdb-total">Checking collection…</strong><span id="cgdb-page"></span></div>
+   <button type="button" id="cgdb-refresh" class="lbc-action">Refresh</button>
+  </div>
+  <div class="cgdb-table-wrap">
+   <table class="cgdb-table">
+    <thead><tr><th>Date</th><th>White</th><th>Black</th><th>Result</th><th>Event</th><th>ECO</th><th></th></tr></thead>
+    <tbody id="cgdb-results"><tr><td colspan="7" class="cgdb-empty">Connecting…</td></tr></tbody>
+   </table>
+  </div>
+  <div class="cgdb-pagination"><button type="button" id="cgdb-next" class="lbc-action" hidden>Load next 50 games</button></div>
+  <div id="cgdb-selected" class="cgdb-selected" aria-live="polite"><p class="cgdb-empty">Choose a game from the results to view its complete PGN.</p></div>
  </div>
 
 </div>
@@ -2946,4 +3026,4 @@ function route(keep){
 addEventListener('hashchange',()=>route());
 draw();route();
 pollFeeds();
-</script><script src="./data/ccu-database.js" defer></script></body></html>
+</script><script src="./data/ccu-database.js" defer></script><script src="./data/ccu-game-database.js" defer></script></body></html>
