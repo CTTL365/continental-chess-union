@@ -75,7 +75,7 @@ python ingest.py path/to/collection.pgn --batch-size 2000 --position-depth 60 --
 
 Search parameters can be combined. Results are paginated with \`limit\` (max 100) and \`offset\`.
 
-## 5. Deploy separately from Cloudflare\n\nFor a no-monthly-hosting-cost approach using the existing laptop, local database, and Cloudflare Tunnel, see [SELF-HOSTING-FREE.md](SELF-HOSTING-FREE.md).\n
+## 5. Deploy separately from Cloudflare\n\nFor the no-monthly-hosting-cost plan using the existing laptop and Cloudflare Tunnel, see [SELF-HOSTING-FREE.md](SELF-HOSTING-FREE.md).\n
 
 Deploy this \`backend/\` directory to a Python-capable host that can reach your PostgreSQL database. Configure:
 
