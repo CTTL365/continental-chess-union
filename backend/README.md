@@ -84,6 +84,8 @@ Deploy this \`backend/\` directory to a Python-capable host that can reach your 
 - \`PORT\`: optional; defaults to 8000.
 - \`CCU_DB_POOL_MIN\` and \`CCU_DB_POOL_MAX\`: optional connection-pool bounds.
 
+- CCU_POSITION_INDEX_MAX_PLIES: API-reported position-index depth. Keep it in sync with the ingestion --position-depth setting (default 60 plies = 30 full moves).
+
 Example start command:
 
 \`\`\`bash
