@@ -52,7 +52,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="CCU Game Database API",
     version="1.0.0",
-    description="Search chess games and query opening statistics by position.",
+    description="Search complete chess games and query positions/openings through the first 30 full moves.",
     lifespan=lifespan,
 )
 
@@ -200,7 +200,11 @@ def lookup_position(
         )
         games = cur.fetchall()
 
-    return {"moves": moves, "games": games}
+    return {
+        "moves": moves,
+        "games": games,
+        "position_index": {"max_full_moves": 30, "max_plies": 60},
+    }
 
 
 if __name__ == "__main__":
